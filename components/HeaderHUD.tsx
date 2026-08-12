@@ -1,0 +1,128 @@
+'use client';
+
+import React from 'react';
+import { cyberAudio } from '@/lib/audio';
+import { FilterStats } from '@/lib/types';
+
+interface HeaderHUDProps {
+  isConnected: boolean;
+  stats: FilterStats;
+  isPaused: boolean;
+  onTogglePause: () => void;
+  onInjectBurst: () => void;
+  onResetStats: () => void;
+  activeTabLabel: string;
+  onOpenConfig: () => void;
+  onOpenInjectModal?: () => void;
+}
+
+export function HeaderHUD({
+  isConnected,
+  stats,
+  isPaused,
+  onTogglePause,
+  onInjectBurst,
+  onResetStats,
+  activeTabLabel,
+  onOpenConfig,
+  onOpenInjectModal,
+}: HeaderHUDProps) {
+  return (
+    <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 shrink-0 z-30 relative glass-panel p-4 rounded-lg select-none mb-6">
+      <div className="flex items-center gap-4 flex-wrap">
+        <h1 className="text-[20px] font-bold text-[#F1F5F9] tracking-tight flex items-center gap-2.5">
+          <span>Alert Ops</span>
+          <span className="text-[11px] font-mono font-normal text-[#94A3B8] bg-white/5 border border-white/10 px-2 py-0.5 rounded">
+            {activeTabLabel}
+          </span>
+        </h1>
+
+        <div aria-live="polite" className="flex items-center gap-2 px-2.5 py-1 rounded copper-badge">
+          <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-400' : 'bg-[#E07A5F] animate-pulse'}`} />
+          <span className="text-[11px] uppercase tracking-wider font-bold font-mono">
+            {isPaused ? 'STREAM PAUSED' : 'Live Telemetry'}
+          </span>
+        </div>
+
+        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded border border-white/10 text-[#94A3B8] bg-black/20 text-[12px] font-mono">
+          <span className="material-symbols-outlined text-[16px] text-[#94A3B8]">calendar_today</span>
+          <span>Window: 60s Suppression | Levenshtein: 10</span>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        {/* Outage Burst (50) */}
+        <button
+          onClick={() => {
+            cyberAudio.playAlert();
+            onInjectBurst();
+          }}
+          className="px-3 py-1.5 rounded text-[#E07A5F] hover:bg-[#E07A5F]/10 transition-all text-[12px] font-mono font-semibold flex items-center gap-1.5 border border-[#E07A5F]/30 relative tactile-btn"
+          title="Inject 50 simulated outage error logs"
+        >
+          <span className="material-symbols-outlined text-[16px] text-[#E07A5F]">warning</span>
+          <span>Outage Burst (50)</span>
+        </button>
+
+        {/* Pause/Resume Stream */}
+        <button
+          onClick={() => {
+            cyberAudio.playClick();
+            onTogglePause();
+          }}
+          className={`px-3 py-1.5 rounded transition-all text-[12px] font-mono font-medium flex items-center gap-1.5 border tactile-btn ${
+            isPaused
+              ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+              : 'bg-black/40 text-[#F1F5F9] border-white/10 hover:bg-white/5'
+          }`}
+          title={isPaused ? 'Resume live telemetry stream' : 'Pause live telemetry stream'}
+        >
+          <span className="material-symbols-outlined text-[16px]">
+            {isPaused ? 'play_arrow' : 'pause'}
+          </span>
+          <span>{isPaused ? 'Resume Stream' : 'Pause Stream'}</span>
+        </button>
+
+        {/* Inject Custom Log */}
+        {onOpenInjectModal && (
+          <button
+            onClick={() => {
+              cyberAudio.playClick();
+              onOpenInjectModal();
+            }}
+            className="px-3 py-1.5 rounded bg-[#E07A5F] text-[#080A09] font-bold hover:bg-[#E07A5F]/90 transition-all text-[12px] font-mono flex items-center gap-1.5 shadow-[0_0_12px_rgba(224,122,95,0.3)] tactile-btn"
+          >
+            <span className="material-symbols-outlined text-[16px]">add</span>
+            <span>Inject Log</span>
+          </button>
+        )}
+
+        <div className="h-6 w-px bg-white/10 mx-1 hidden sm:block" />
+
+        {/* Settings / Config Button */}
+        <button
+          onClick={() => {
+            cyberAudio.playClick();
+            onOpenConfig();
+          }}
+          className="p-1.5 text-[#94A3B8] hover:text-[#F1F5F9] transition-colors rounded hover:bg-white/5"
+          title="Engine Configuration"
+        >
+          <span className="material-symbols-outlined text-[20px]">settings</span>
+        </button>
+
+        {/* Reset Counters Button */}
+        <button
+          onClick={() => {
+            cyberAudio.playClick();
+            onResetStats();
+          }}
+          className="p-1.5 text-[#94A3B8] hover:text-[#E07A5F] transition-colors rounded hover:bg-white/5"
+          title="Reset Telemetry Statistics"
+        >
+          <span className="material-symbols-outlined text-[20px]">restart_alt</span>
+        </button>
+      </div>
+    </header>
+  );
+}
