@@ -24,15 +24,15 @@ In modern cloud infrastructure, microservices often produce **thousands of redun
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ Architecture & Pipeline
 
 ```
 [ Microservices / Ingest Stream ] 
                │
                ▼
    [ AlertOps Filter Engine ]
-   ├── Sliding Suppression Window
-   ├── Levenshtein Distance Evaluator
+   ├── Sliding Suppression Window (e.g., 60s)
+   ├── Levenshtein Distance Evaluator (Distance Threshold ≤ 10)
    └── Per-Service Cooldown Matrix
                │
        ┌───────┴───────┐
@@ -41,6 +41,24 @@ In modern cloud infrastructure, microservices often produce **thousands of redun
 (Logs Terminal)   ├── Actionable Alert Feed
                   └── Discord / Webhooks
 ```
+
+### Levenshtein Distance Suppression Logic
+The Levenshtein distance \( lev(a, b) \) between two log messages \( a \) and \( b \) is calculated as:
+
+\[
+lev(a, b) = \begin{cases} 
+|a| & \text{if } |b| = 0, \\
+|b| & \text{if } |a| = 0, \\
+lev(\text{tail}(a), \text{tail}(b)) & \text{if } a[0] = b[0], \\
+1 + \min \begin{cases} 
+lev(\text{tail}(a), b) \\
+lev(a, \text{tail}(b)) \\
+lev(\text{tail}(a), \text{tail}(b))
+\end{cases} & \text{otherwise.}
+\end{cases}
+\]
+
+If \( lev(\text{new\_log}, \text{recent\_alert}) \le \text{Threshold} \), the incoming log is classified as a duplicate variation and muted.
 
 ---
 
@@ -68,12 +86,45 @@ In modern cloud infrastructure, microservices often produce **thousands of redun
    ```bash
    cp .env.example .env.local
    ```
+   *Required variables:*
+   - `DISCORD_WEBHOOK_URL`: Default hook for alert dispatches.
+   - `LEVENSHTEIN_THRESHOLD`: Default fuzzy matching sensitivity (integer).
+   - `SOCKET_PORT`: Port for the background telemetry engine.
 
 4. **Run the Development Server**:
    ```bash
    npm run dev
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 🔌 API Reference
+
+### REST Endpoints
+
+#### `POST /api/logs/inject`
+Inject a single custom error log into the live pipeline.
+```json
+{
+  "serviceName": "payment-api",
+  "errorCode": 500,
+  "message": "Internal Server Error: Database connection timeout [retry 1]"
+}
+```
+
+#### `POST /api/logs/burst`
+Trigger an artificial high-velocity outage burst.
+```json
+{
+  "count": 50,
+  "serviceName": "db-cluster-primary",
+  "errorCode": 503
+}
+```
+
+#### `GET /api/health`
+Returns current engine status, uptime, and noise attenuation stats.
 
 ---
 
