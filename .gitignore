@@ -5,3 +5,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Build & Metadata artifacts
+tsconfig.tsbuildinfo
+.impeccable/
+metadata.json

@@ -1,6 +1,0 @@
-{
-  "name": "NoiseFilter - Intelligent Alert Fatigue Reducer",
-  "description": "Tactical SRE & DevOps telemetry engine filtering noisy log spikes via Levenshtein string matching and adaptive rate-limiting.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
