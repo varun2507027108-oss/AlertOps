@@ -1,20 +1,20 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import {
-  Lightbulb,
-  ChevronDown,
-  ChevronUp,
-  Zap,
-  ArrowRight,
-  ShieldCheck,
-  Terminal,
-  Sliders,
-  CheckCircle2,
-  Sparkles,
-  GitCompare,
-  PlusCircle,
-} from 'lucide-react';
+  LightbulbIcon,
+  CaretDownIcon,
+  CaretUpIcon,
+  LightningIcon,
+  ArrowRightIcon,
+  ShieldCheckIcon,
+  TerminalIcon,
+  SlidersIcon,
+  CheckCircleIcon,
+  SparkleIcon,
+  GitDiffIcon,
+  PlusCircleIcon,
+} from '@phosphor-icons/react';
 
 interface InteractiveExplainerProps {
   theme?: 'dark' | 'light';
@@ -90,12 +90,12 @@ export function InteractiveExplainer({
               ? 'bg-amber-50 border-amber-200 text-amber-600'
               : 'bg-amber-950/60 border-amber-800 text-amber-400'
           }`}>
-            <Lightbulb className="w-4 h-4" />
+            <LightbulbIcon size={16} weight="bold" />
           </div>
           <div>
             <h2 className="text-sm font-bold tracking-tight flex items-center flex-wrap gap-2">
               <span className="text-amber-400 uppercase font-mono text-xs">Filter Engine &amp; Distance Evaluator</span>
-              <span className="text-slate-400 font-normal text-xs">• Real-time Noise Deduplication</span>
+              <span className="text-slate-400 font-normal text-xs">â€¢ Real-time Noise Deduplication</span>
             </h2>
             <p className="text-xs text-slate-400 mt-0.5 font-sans leading-relaxed">
               Levenshtein edit distance matching and adaptive cooldown windowing prevent alert fatigue across microservices.
@@ -116,7 +116,7 @@ export function InteractiveExplainer({
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <SparkleIcon size={14} weight="bold" />
               <span>Pipeline Flow</span>
             </button>
             <button
@@ -127,7 +127,7 @@ export function InteractiveExplainer({
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <GitCompare className="w-3.5 h-3.5" />
+              <GitDiffIcon size={14} weight="bold" />
               <span>Distance Calculator</span>
             </button>
           </div>
@@ -139,7 +139,7 @@ export function InteractiveExplainer({
             }`}
             title={isExpanded ? 'Collapse guide' : 'Expand guide'}
           >
-            {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            {isExpanded ? <CaretUpIcon size={16} weight="bold" /> : <CaretDownIcon size={16} weight="bold" />}
           </button>
         </div>
       </div>
@@ -157,7 +157,7 @@ export function InteractiveExplainer({
                     <span className="text-xs font-semibold uppercase text-emerald-400">
                       Raw Stream Ingest
                     </span>
-                    <Terminal className="w-4 h-4 text-emerald-400" strokeWidth={2} />
+                    <TerminalIcon size={16} weight="bold" className="text-emerald-400" />
                   </div>
                   <p className="text-xs text-slate-400 leading-relaxed font-sans">
                     Microservices emit high-velocity error logs during database or infrastructure degradation.
@@ -173,7 +173,7 @@ export function InteractiveExplainer({
                     <span className="text-xs font-semibold uppercase text-amber-400">
                       Distance Evaluation
                     </span>
-                    <Sliders className="w-4 h-4 text-amber-400" strokeWidth={2} />
+                    <SlidersIcon size={16} weight="bold" className="text-amber-400" />
                   </div>
                   <p className="text-xs text-slate-400 leading-relaxed font-sans">
                     Edit distance is calculated against active incidents. Traces within threshold are suppressed.
@@ -192,7 +192,7 @@ export function InteractiveExplainer({
                     <span className="text-xs font-semibold uppercase text-rose-400">
                       Actionable Signal Dispatch
                     </span>
-                    <ShieldCheck className="w-4 h-4 text-rose-400" strokeWidth={2} />
+                    <ShieldCheckIcon size={16} weight="bold" className="text-rose-400" />
                   </div>
                   <p className="text-xs text-slate-400 leading-relaxed font-sans">
                     Only distinct primary incidents trigger notifications to Discord webhooks and on-call engineers.
@@ -200,7 +200,7 @@ export function InteractiveExplainer({
                   <div className="p-2.5 rounded-lg bg-amber-950/40 border border-amber-800 text-[11px] font-mono text-amber-300 flex items-center justify-between">
                     <span>Forwarded to Webhook</span>
                     <span className="font-semibold px-2 py-0.5 rounded bg-amber-950 text-amber-200 text-[10px]">
-                      ×49 Muted
+                      Ã—49 Muted
                     </span>
                   </div>
                 </div>
@@ -209,7 +209,7 @@ export function InteractiveExplainer({
               {/* Action Bar */}
               <div className="mt-4 pt-3 border-t border-[#1e2638] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                 <span className="text-xs text-slate-400 flex items-center gap-1.5 font-sans">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" strokeWidth={2} />
+                  <CheckCircleIcon size={16} weight="bold" className="text-emerald-400 shrink-0" />
                   <span>Simulate a 50-log outage burst or inject custom error payloads to test live suppression:</span>
                 </span>
 
@@ -218,7 +218,7 @@ export function InteractiveExplainer({
                     onClick={onTriggerBurst}
                     className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-800 bg-rose-950/60 text-rose-300 hover:bg-rose-900/60 transition-colors flex items-center gap-1.5"
                   >
-                    <Zap className="w-3.5 h-3.5 text-rose-400" strokeWidth={2} />
+                    <LightningIcon size={14} weight="bold" className="text-rose-400" />
                     <span>Outage Burst (50 Logs)</span>
                   </button>
 
@@ -228,7 +228,7 @@ export function InteractiveExplainer({
                       isLight ? 'bg-white border-slate-200 text-slate-700' : 'bg-[#161c2b] border-[#1e2638] text-slate-200 hover:bg-[#1e2638]'
                     }`}
                   >
-                    <PlusCircle className="w-3.5 h-3.5 text-emerald-400" strokeWidth={2} />
+                    <PlusCircleIcon size={14} weight="bold" className="text-emerald-400" />
                     <span>Inject Custom Log</span>
                   </button>
                 </div>
@@ -240,7 +240,7 @@ export function InteractiveExplainer({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 className="text-xs font-bold flex items-center gap-2 font-mono text-amber-400">
-                    <GitCompare className="w-4 h-4" />
+                    <GitDiffIcon size={16} weight="bold" />
                     Interactive Levenshtein Edit Distance Evaluator
                   </h3>
                   <p className="text-xs text-slate-400 font-sans mt-0.5">
@@ -254,7 +254,7 @@ export function InteractiveExplainer({
                     isLight ? 'bg-white border-slate-200 text-slate-700' : 'bg-[#080a0f] border-[#1e2638] text-slate-200 hover:bg-[#161c2b]'
                   }`}
                 >
-                  <Sliders className="w-3.5 h-3.5 text-amber-400" />
+                  <SlidersIcon size={14} weight="bold" className="text-amber-400" />
                   <span>Threshold: {levenshteinThreshold} chars</span>
                 </button>
               </div>
@@ -335,12 +335,12 @@ export function InteractiveExplainer({
                   <div className="text-xs font-bold uppercase flex items-center gap-1.5 font-mono">
                     {isSuppressed ? (
                       <>
-                        <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                        <ShieldCheckIcon size={16} weight="bold" className="text-emerald-400" />
                         <span>Decision: Muted (Near-Duplicate Noise)</span>
                       </>
                     ) : (
                       <>
-                        <ArrowRight className="w-4 h-4 text-rose-400" />
+                        <ArrowRightIcon size={16} weight="bold" className="text-rose-400" />
                         <span>Decision: Dispatched (Distinct Incident)</span>
                       </>
                     )}
@@ -348,7 +348,7 @@ export function InteractiveExplainer({
                   <p className="text-xs text-slate-300 leading-normal">
                     {isSuppressed
                       ? `Edit distance (${distance} chars) is below threshold (< ${levenshteinThreshold} chars). Muted automatically.`
-                      : `Edit distance (${distance} chars) exceeds threshold (≥ ${levenshteinThreshold} chars). Recognized as a new distinct fault.`}
+                      : `Edit distance (${distance} chars) exceeds threshold (â‰¥ ${levenshteinThreshold} chars). Recognized as a new distinct fault.`}
                   </p>
                 </div>
 

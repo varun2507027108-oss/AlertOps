@@ -2,7 +2,14 @@
 
 import React from 'react';
 import { FilterStats } from '@/lib/types';
-import { BarChart3, Zap, ShieldCheck, TrendingDown, ArrowUpRight, Cpu } from 'lucide-react';
+import {
+  ChartBarIcon,
+  LightningIcon,
+  TrendDownIcon,
+  CpuIcon,
+  ArrowUpRightIcon,
+  ShieldCheckIcon,
+} from '@phosphor-icons/react';
 
 interface AnalyticsPanelProps {
   stats: FilterStats;
@@ -26,7 +33,7 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-[#232324] pb-4">
         <div className="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-900 flex items-center justify-center text-amber-400">
-          <BarChart3 className="w-4 h-4" />
+          <ChartBarIcon size={16} weight="bold" />
         </div>
         <div>
           <h2 className="text-base font-bold text-zinc-100 tracking-tight">Fatigue Reduction Metrics &amp; Analytics</h2>
@@ -42,10 +49,10 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
         <div className="p-5 rounded-xl bg-[#121212] border border-[#232324] space-y-2">
           <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
             <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
-              <Zap className="w-4 h-4 text-amber-400" />
+              <LightningIcon size={16} weight="bold" className="text-amber-400" />
               Noise Reduction Efficiency
             </span>
-            <TrendingDown className="w-4 h-4 text-amber-400" />
+            <TrendDownIcon size={16} weight="bold" className="text-amber-400" />
           </div>
           <div className="text-3xl font-extrabold font-mono text-zinc-100 tabular-nums">
             {suppressionRate.toFixed(1)}%
@@ -59,10 +66,10 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
         <div className="p-5 rounded-xl bg-[#121212] border border-[#232324] space-y-2">
           <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
             <span className="flex items-center gap-1.5 text-zinc-200 font-semibold">
-              <Cpu className="w-4 h-4 text-zinc-400" />
+              <CpuIcon size={16} weight="bold" className="text-zinc-400" />
               Total Telemetry Ingest
             </span>
-            <ArrowUpRight className="w-4 h-4 text-zinc-400" />
+            <ArrowUpRightIcon size={16} weight="bold" className="text-zinc-400" />
           </div>
           <div className="text-3xl font-extrabold font-mono text-zinc-100 tabular-nums">
             {stats.totalLogsReceived}
@@ -76,7 +83,7 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
         <div className="p-5 rounded-xl bg-[#84CC16]/10 border border-[#84CC16]/30 space-y-2">
           <div className="flex items-center justify-between text-xs font-mono text-zinc-300">
             <span className="flex items-center gap-1.5 text-[#84CC16] font-semibold">
-              <ShieldCheck className="w-4 h-4 text-[#84CC16]" />
+              <ShieldCheckIcon size={16} weight="bold" className="text-[#84CC16]" />
               Escalated Incident Alerts
             </span>
             <span className="text-[10px] px-2 py-0.5 rounded bg-[#84CC16]/20 text-[#84CC16] border border-[#84CC16]/40 font-mono font-bold">

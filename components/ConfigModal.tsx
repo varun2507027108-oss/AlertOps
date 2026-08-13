@@ -1,7 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Settings, Clock, Globe, Save, Check } from 'lucide-react';
+import {
+  XIcon,
+  GearIcon,
+  ClockIcon,
+  GlobeIcon,
+  FloppyDiskIcon,
+  CheckIcon,
+} from '@phosphor-icons/react';
 import { cyberAudio } from '@/lib/audio';
 
 interface ConfigModalProps {
@@ -39,7 +46,7 @@ export function ConfigModal({
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
-              <Settings className="w-4 h-4" />
+              <GearIcon size={16} weight="bold" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-100 tracking-tight">Engine Configuration</h3>
@@ -54,14 +61,14 @@ export function ConfigModal({
             }}
             className="p-1.5 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/5 text-slate-400 hover:text-slate-100 transition-colors tactile-btn"
           >
-            <X className="w-4 h-4" />
+            <XIcon size={16} weight="bold" />
           </button>
         </div>
 
         {/* Sliding Window Setting */}
         <div className="space-y-3">
           <label className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-amber-400" />
+            <ClockIcon size={14} weight="bold" className="text-amber-400" />
             Cooldown Sliding Window Duration
           </label>
           <div className="flex items-center gap-3">
@@ -86,7 +93,7 @@ export function ConfigModal({
         {/* Webhook Configuration Placeholder */}
         <div className="space-y-2 pt-2 border-t border-white/10">
           <label className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-            <Globe className="w-3.5 h-3.5 text-blue-400" />
+            <GlobeIcon size={14} weight="bold" className="text-blue-400" />
             PagerDuty / Slack Webhook Endpoint
           </label>
           <input
@@ -115,12 +122,12 @@ export function ConfigModal({
           >
             {saved ? (
               <>
-                <Check className="w-4 h-4 text-white" />
+                <CheckIcon size={16} weight="bold" className="text-white" />
                 <span>Applied!</span>
               </>
             ) : (
               <>
-                <Save className="w-4 h-4" />
+                <FloppyDiskIcon size={16} weight="bold" />
                 <span>Apply Engine Rules</span>
               </>
             )}

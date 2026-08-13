@@ -142,6 +142,89 @@ Wherever SUPPRESSED and DISPATCHED states appear together, render a one-line leg
 
 ---
 
+## 🖼️ Iconography (Phosphor — Single Source)
+
+All UI icons come from **`@phosphor-icons/react`** (v2), imported per-icon as `XxxIcon` components (e.g. `SirenIcon`, `BellIcon`). **Lucide and Material Symbols are banned** — no new code may import them.
+
+### Weight & Sizing Rules
+- **One weight only: `bold`** (`weight="bold"`). No duotone, no fill, no regular.
+- **Nav rail icons**: 20px (`size={20}`), uniform across the rail.
+- **Card-header / section icons**: 16px (`size={16}`).
+- **Inline badge / stat icons**: 14px (`size={14}`), baseline-aligned with `text-[10px]` mono badges.
+- **Tooltip trigger icon** (`InfoIconTooltip`): 14px.
+- Icons are always `currentColor`; color is set by the surrounding text color (`text-slate-400` default, tactical accent when semantic).
+
+### Icon → Meaning Mapping (Enforced)
+| Meaning | Icon | Notes |
+| :--- | :--- | :--- |
+| Live stream / ingest | `LightningIcon` | nav + live badges |
+| Cooldown matrix / grid | `SquaresFourIcon` | nav |
+| Alert feed | `BellIcon` | nav |
+| Analytics | `ChartBarIcon` | nav |
+| Levenshtein sandbox | `SlidersIcon` | nav |
+| Config / settings | `GearIcon` | nav, modals |
+| Sound / alerts on | `SpeakerHighIcon` | HUD toggle |
+| Sound muted | `SpeakerSlashIcon` | HUD toggle |
+| Warning / critical severity | **bracket glyph `▲` or `⚠`** (see below) | never a rounded icon |
+| Search | `MagnifyingGlassIcon` | stream panel, feed |
+| Filter | `FunnelIcon` / `FunnelSimpleIcon` | feed, matrix |
+| Close / dismiss | `XIcon` | modals, sheets |
+| Chevron (down/up/right) | `CaretDownIcon` / `CaretUpIcon` / `CaretRightIcon` | expanders, dropdowns |
+| Check | `CheckIcon` | dropdowns, saved states |
+| Sent / dispatched | `PaperPlaneTiltIcon` | dispatch actions |
+| Copy | `CopyIcon` | inspector |
+| External link | `ArrowSquareOutIcon` | inspector, matrix |
+| Code / payload | `CodeIcon` / `FileCodeIcon` | inspector, exports |
+| Server / microservice | `HardDrivesIcon` | feed tags, inspector |
+| Stack / layers | `StackIcon` | inspector |
+| Shield (protected/verified) | `ShieldCheckIcon` | analytics |
+| Shield (warning) | `ShieldWarningIcon` | matrix |
+| Clock / age | `ClockIcon` | feed, inspector |
+| Grid (matrix view) | `GridFourIcon` | matrix header |
+| CheckCircle / XCircle | `CheckCircleIcon` / `XCircleIcon` | feed outcomes, sandbox |
+| Diff / compare | `GitDiffIcon` | feed Levenshtein |
+| Terminal / console | `TerminalIcon` | sandbox, logs |
+| CSV / JSON export | `FileCsvIcon` / `FileCodeIcon` | feed exports |
+| Add / inject | `PlusIcon` | HUD, modals |
+| Restart / clear | `ArrowClockwiseIcon` | HUD buffer |
+| Calendar / date | `CalendarBlankIcon` | HUD clock |
+| Waveform / people signals | `WaveformIcon` | KPI card 1 |
+| Noise funnel | `FunnelSimpleIcon` | KPI card 2 |
+| Dispatch timer | `PaperPlaneTiltIcon` | KPI card 3 |
+| Trend down / suppression | `TrendDownIcon` | analytics |
+| Spark / sparkline | `SparkleIcon` | sandbox |
+| Flask (experiments) | `FlaskIcon` | sandbox |
+| Gauge / telemetry | `GaugeIcon` | panel headers |
+| Warning standalone | `WarningCircleIcon` | empty states only |
+
+### Bracket-Glyph Pattern (Warning / Critical)
+For **warning and critical severity markers**, prefer a **text glyph inside a bracket-tag label** over an icon:
+
+- `▲` (upright triangle) for critical / `⚠` for warning — rendered in **JetBrains Mono**, same px size as the adjacent mono text, no `size` prop, no icon component.
+- Pattern: `[▲ CRITICAL]` in `text-rose-400`, `[⚠ RATE-LIMIT]` in `text-amber-400`.
+- When severity must be visible inside a **data table row or bracket-tag label**, use the glyph, **not** `SirenIcon`/`TriangleIcon`.
+- Reserved icon use: `SirenIcon` may appear at card level (e.g. CriticalNowPanel header) — card-level exceptions allowed per card radius token.
+
+### Container Rule
+Icons must **not** be wrapped in rounded-square/rounded-full containers — except the **card-level top-right corner icon**, which uses the DESIGN.md card radius token (`rounded-md`). All inline/nav icons render bare.
+
+## 🔴 Motion & Pulse Spec (Enforced)
+
+Status indicators animate with a **pulse + glow**, never spin, never flash:
+
+```css
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+  50%      { opacity: 0.55; box-shadow: 0 0 10px 2px currentColor; }
+}
+```
+
+- Applied to: live-dot in HeaderHUD (`#84CC16`), LIVE SEVERITY RANKING dot in CriticalNowPanel (`#EF4444`), rate-limit amber dots (`#F59E0B`), SUPPRESSED status dots (`#64748B`).
+- **Duration**: `2s ease-in-out infinite`.
+- **No spin**, no rotation keyframes, no flash/strobe. Container `color` sets the glow via `currentColor`.
+
+---
+
 ## 🔊 Audio Feedback Specification
 
 AlertOps integrates Web Audio API synthesized sound cues to provide instant feedback without external media files:

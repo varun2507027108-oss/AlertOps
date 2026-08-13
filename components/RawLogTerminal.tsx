@@ -1,8 +1,8 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { RawLog } from '@/lib/types';
-import { Terminal, Pause, Play, Trash2, Search, Cpu } from 'lucide-react';
+import { TerminalIcon, PauseIcon, PlayIcon, TrashIcon, MagnifyingGlassIcon, CpuIcon } from '@phosphor-icons/react';
 import { cyberAudio } from '@/lib/audio';
 
 interface RawLogTerminalProps {
@@ -76,7 +76,7 @@ export function RawLogTerminal({ logs, rawLogs, onClear, onClearBuffer, theme = 
           <div className={`p-1.5 rounded-lg border ${
             isLight ? 'bg-slate-900 text-emerald-400 border-slate-900' : 'bg-[#161c2b] border-[#1e2638] text-emerald-400'
           }`}>
-            <Terminal className="w-4 h-4" strokeWidth={2} />
+            <TerminalIcon size={16} weight="bold" />
           </div>
           <div>
             <div className="flex items-center gap-2 font-mono">
@@ -95,7 +95,7 @@ export function RawLogTerminal({ logs, rawLogs, onClear, onClearBuffer, theme = 
         <div className="flex items-center gap-2 font-mono">
           {/* Search Filter Input */}
           <div className="relative flex items-center">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 text-slate-400 pointer-events-none" />
+            <MagnifyingGlassIcon size={14} weight="bold" className="absolute left-2.5 text-slate-400 pointer-events-none" />
             <input
               type="text"
               placeholder="Filter logs..."
@@ -119,7 +119,7 @@ export function RawLogTerminal({ logs, rawLogs, onClear, onClearBuffer, theme = 
             }`}
             title={paused ? 'Resume Stream' : 'Pause Stream'}
           >
-            {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+            {paused ? <PlayIcon size={14} weight="bold" /> : <PauseIcon size={14} weight="bold" />}
             <span>{paused ? 'Resume' : 'Pause'}</span>
           </button>
 
@@ -128,7 +128,7 @@ export function RawLogTerminal({ logs, rawLogs, onClear, onClearBuffer, theme = 
             className="p-1.5 px-2 rounded-xl border border-[#1e2638] bg-[#161c2b] text-rose-400 hover:bg-rose-950/80 hover:text-rose-200 hover:border-rose-800 transition-colors flex items-center gap-1.5 text-xs font-mono"
             title="Clear Stream Buffer"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <TrashIcon size={14} weight="bold" />
             <span>Clear</span>
           </button>
         </div>
@@ -141,7 +141,7 @@ export function RawLogTerminal({ logs, rawLogs, onClear, onClearBuffer, theme = 
       >
         {filteredLogs.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 p-6 space-y-2">
-            <Cpu className="w-8 h-8 text-slate-700 mx-auto" />
+            <CpuIcon size={32} weight="bold" className="text-slate-700 mx-auto" />
             <p className="text-xs font-bold text-slate-400">Awaiting raw telemetry ingest stream...</p>
             <p className="text-[10px] max-w-xs text-slate-600 font-sans">
               Microservices will emit 500 error logs here in real time.

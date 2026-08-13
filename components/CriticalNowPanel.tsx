@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { CriticalAlert } from '@/lib/types';
-import { AlertTriangle, Clock } from 'lucide-react';
+import { SirenIcon, ClockIcon } from '@phosphor-icons/react';
 import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 
 interface CriticalNowPanelProps {
@@ -43,7 +43,7 @@ export function CriticalNowPanel({
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-[#EF4444]/15 border border-[#EF4444]/30 flex items-center justify-center">
-            <AlertTriangle className="w-4 h-4 text-[#EF4444]" />
+            <SirenIcon size={16} weight="bold" className="text-[#EF4444]" />
           </div>
           <div>
             <h2 className="text-[16px] font-bold text-[#F1F5F9] tracking-tight flex items-center gap-2">
@@ -60,7 +60,7 @@ export function CriticalNowPanel({
         </div>
 
         <span className="hidden sm:flex items-center gap-1.5 text-[10px] font-mono text-[#64748B]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] text-[#EF4444] animate-status-pulse" />
           LIVE SEVERITY RANKING
         </span>
       </div>
@@ -122,7 +122,7 @@ export function CriticalNowPanel({
 
                 {/* Age */}
                 <span className="shrink-0 hidden md:flex items-center gap-1 text-[10px] font-mono text-[#64748B]">
-                  <Clock className="w-3 h-3" />
+                  <ClockIcon size={12} weight="bold" />
                   {ageLabel}
                 </span>
               </div>

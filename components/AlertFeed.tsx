@@ -2,27 +2,25 @@
 
 import React, { useState } from 'react';
 import {
-  Bell,
-  Search,
-  Filter,
-  ChevronDown,
-  ChevronUp,
-  Clock,
-  Server,
-  AlertTriangle,
-  Send,
-  CheckCircle2,
-  XCircle,
-  GitCompare,
-  VolumeX,
-  Plus,
-  FileJson,
-  FileSpreadsheet,
-  Check,
-  Copy,
-  ExternalLink,
-  Code
-} from 'lucide-react';
+  MagnifyingGlassIcon,
+  FunnelIcon,
+  CaretDownIcon,
+  CaretUpIcon,
+  ClockIcon,
+  HardDrivesIcon,
+  PaperPlaneTiltIcon,
+  CheckCircleIcon,
+  XCircleIcon,
+  GitDiffIcon,
+  SpeakerSlashIcon,
+  PlusIcon,
+  FileCodeIcon,
+  FileCsvIcon,
+  CheckIcon,
+  CopyIcon,
+  CodeIcon,
+  XIcon,
+} from '@phosphor-icons/react';
 import { CriticalAlert } from '@/lib/types';
 import { CustomDropdown } from '@/components/CustomDropdown';
 import { InfoIconTooltip } from '@/components/InfoIconTooltip';
@@ -173,7 +171,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
 
           {/* Search Input */}
           <div className="relative flex items-center">
-            <Search className="w-3.5 h-3.5 absolute left-3 text-slate-400 pointer-events-none" />
+            <MagnifyingGlassIcon size={14} weight="bold" className="absolute left-3 text-slate-400 pointer-events-none" />
             <input
               type="text"
               placeholder="Search alerts..."
@@ -198,7 +196,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
               }`}
               title="Export feed to JSON"
             >
-              <FileJson className="w-3.5 h-3.5" />
+              <FileCodeIcon size={14} weight="bold" />
               <span>JSON</span>
             </button>
             <button
@@ -210,7 +208,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
               }`}
               title="Export feed to CSV"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5" />
+              <FileCsvIcon size={14} weight="bold" />
               <span>CSV</span>
             </button>
           </div>
@@ -221,7 +219,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
       <div className="flex-1 overflow-y-auto mt-3.5 space-y-2.5 pr-1 font-mono">
         {filteredAlerts.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center p-8 text-slate-500 space-y-2">
-            <Filter className="w-8 h-8 text-slate-600" />
+            <FunnelIcon size={32} weight="bold" className="text-slate-600" />
             <p className="text-xs font-bold text-slate-400">No forwarded alerts in feed</p>
             <p className="text-[11px] max-w-xs text-slate-500 font-sans">
               Raw spam is being suppressed by the Levenshtein filter engine, or no alerts match your filter criteria.
@@ -256,13 +254,13 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                   <div className="flex items-start md:items-center gap-2.5 flex-1 min-w-0">
                     {/* Error Code Tag */}
                     <span className="shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border bg-rose-950/80 border-rose-800 text-rose-300 flex items-center gap-1">
-                      <AlertTriangle className="w-3.5 h-3.5" />
+                      <span className="text-[10px] leading-none">▲</span>
                       ERR_{alert.errorCode}
                     </span>
 
                     {/* Service Name Badge */}
                     <span className="shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border bg-blue-500/10 border-blue-500/20 text-blue-400 flex items-center gap-1">
-                      <Server className="w-3.5 h-3.5 text-blue-400/70" />
+                      <HardDrivesIcon size={14} weight="bold" className="text-blue-400/70" />
                       {alert.serviceName}
                     </span>
 
@@ -279,12 +277,12 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                     </span>
 
                     <span className="text-slate-400 text-[10px] font-mono flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
+                      <ClockIcon size={14} weight="bold" />
                       {formattedTime}
                     </span>
 
                     <button className="text-slate-400 hover:text-slate-200 p-1">
-                      {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                      {isExpanded ? <CaretUpIcon size={16} weight="bold" /> : <CaretDownIcon size={16} weight="bold" />}
                     </button>
                   </div>
                 </div>
@@ -299,7 +297,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                           Filter Decision
                         </span>
                         <p className="text-[11px] font-bold mt-0.5 text-emerald-400 flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <CheckCircleIcon size={14} weight="bold" />
                           {alert.reason}
                         </p>
                       </div>
@@ -309,7 +307,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                           Levenshtein Distance
                         </span>
                         <p className="text-[11px] font-bold mt-0.5 text-amber-400 flex items-center gap-1">
-                          <GitCompare className="w-3.5 h-3.5" />
+                          <GitDiffIcon size={14} weight="bold" />
                           {alert.similarityScore} chars ({stringMatchPercent}% match)
                           <InfoIconTooltip label="Number of character edits needed to turn the previously seen incident message into this one. Lower = more similar = stronger duplicate signal." />
                         </p>
@@ -322,15 +320,15 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                         <div className="flex items-center gap-1 mt-0.5 text-[11px]">
                           {alert.discordStatus === 'sent' ? (
                             <span className="flex items-center gap-1 font-bold text-emerald-400">
-                              <CheckCircle2 className="w-3.5 h-3.5" /> Discord Webhook Dispatched
+                              <CheckCircleIcon size={14} weight="bold" /> Discord Webhook Dispatched
                             </span>
                           ) : alert.discordStatus === 'failed' ? (
                             <span className="flex items-center gap-1 font-bold text-rose-400">
-                              <XCircle className="w-3.5 h-3.5" /> Webhook Failed
+                              <XCircleIcon size={14} weight="bold" /> Webhook Failed
                             </span>
                           ) : (
                             <span className="text-slate-400 flex items-center gap-1 font-bold">
-                              <Send className="w-3.5 h-3.5 text-blue-400" /> Local Telemetry
+                              <PaperPlaneTiltIcon size={14} weight="bold" className="text-blue-400" /> Local Telemetry
                             </span>
                           )}
                         </div>
@@ -370,7 +368,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                               : 'bg-white/5 text-slate-200 border-white/10 hover:bg-white/10'
                           }`}
                         >
-                          <VolumeX className="w-3.5 h-3.5" />
+                          <SpeakerSlashIcon size={14} weight="bold" />
                           <span>{isSilenced ? 'Unsilence' : 'Silence 1h'}</span>
                         </button>
 
@@ -379,7 +377,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                           className="px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold border border-blue-500/30 bg-blue-500/10 text-blue-300 hover:bg-blue-500/20 transition-colors flex items-center gap-1.5 tactile-btn"
                           title="Simulate duplicate log payload"
                         >
-                          <Plus className="w-3.5 h-3.5 text-blue-400" />
+                          <PlusIcon size={14} weight="bold" className="text-blue-400" />
                           <span>Test Suppress (+1 Duplicate)</span>
                         </button>
 
@@ -387,7 +385,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                           onClick={() => setPreviewWebhookAlert(alert)}
                           className="px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5 tactile-btn"
                         >
-                          <Code className="w-3.5 h-3.5 text-indigo-400" />
+                          <CodeIcon size={14} weight="bold" className="text-indigo-400" />
                           <span>Discord Webhook Payload</span>
                         </button>
 
@@ -396,7 +394,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                           className="p-1.5 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition-colors tactile-btn"
                           title="Copy alert JSON payload"
                         >
-                          {copiedId === alert.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                          {copiedId === alert.id ? <CheckIcon size={14} weight="bold" className="text-emerald-400" /> : <CopyIcon size={14} weight="bold" />}
                         </button>
                       </div>
 
@@ -418,7 +416,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
           <div className={`border rounded-2xl max-w-lg w-full p-5 space-y-4 font-mono ${cardStyle}`}>
             <div className="flex items-center justify-between pb-3 border-b border-[#1e2333]">
               <div className="flex items-center gap-2">
-                <Code className="w-4 h-4 text-indigo-400" />
+                <CodeIcon size={16} weight="bold" className="text-indigo-400" />
                 <h3 className="text-xs font-bold uppercase tracking-wide">
                   Discord Webhook Payload Visualizer
                 </h3>
@@ -427,7 +425,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                 onClick={() => setPreviewWebhookAlert(null)}
                 className="text-slate-400 hover:text-white"
               >
-                ✕
+                <XIcon size={16} weight="bold" />
               </button>
             </div>
 

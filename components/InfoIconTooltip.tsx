@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Info } from 'lucide-react';
+import { InfoIcon } from '@phosphor-icons/react';
 
 interface InfoIconTooltipProps {
   label: string;
@@ -21,9 +21,11 @@ export function InfoIconTooltip({ label, className = '' }: InfoIconTooltipProps)
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <Info
+      <InfoIcon
         aria-label="More info"
-        className="w-3.5 h-3.5 text-[#94A3B8] cursor-help shrink-0"
+        size={14}
+        weight="bold"
+        className="text-[#94A3B8] cursor-help shrink-0"
       />
       {open && (
         <span

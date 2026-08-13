@@ -1,6 +1,15 @@
 'use client';
 
 import React from 'react';
+import {
+  CalendarBlankIcon,
+  WarningCircleIcon,
+  PlayIcon,
+  PauseIcon,
+  PlusIcon,
+  GearIcon,
+  ArrowClockwiseIcon,
+} from '@phosphor-icons/react';
 import { cyberAudio } from '@/lib/audio';
 import { FilterStats } from '@/lib/types';
 
@@ -38,14 +47,14 @@ export function HeaderHUD({
         </h1>
 
         <div aria-live="polite" className="flex items-center gap-2 px-2.5 py-1 rounded copper-badge">
-          <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-400' : 'bg-[#E07A5F] animate-pulse'}`} />
+          <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-400 text-amber-400' : 'bg-[#E07A5F] text-[#E07A5F] animate-status-pulse'}`} />
           <span className="text-[11px] uppercase tracking-wider font-bold font-mono">
             {isPaused ? 'STREAM PAUSED' : 'Live Telemetry'}
           </span>
         </div>
 
         <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded border border-white/10 text-[#94A3B8] bg-black/20 text-[12px] font-mono">
-          <span className="material-symbols-outlined text-[16px] text-[#94A3B8]">calendar_today</span>
+          <CalendarBlankIcon size={16} weight="bold" className="text-[#94A3B8]" />
           <span>Window: 60s Suppression | Levenshtein: 10</span>
         </div>
       </div>
@@ -60,7 +69,7 @@ export function HeaderHUD({
           className="px-3 py-1.5 rounded text-[#FCA5A5] hover:bg-[#EF4444]/20 hover:text-white transition-all text-[12px] font-mono font-semibold flex items-center gap-1.5 border border-[#EF4444]/50 bg-[#EF4444]/10 relative tactile-btn shadow-[0_0_10px_rgba(239,68,68,0.15)]"
           title="Inject 50 simulated outage error logs to test the filter engine"
         >
-          <span className="material-symbols-outlined text-[16px] text-[#F87171]">warning</span>
+          <WarningCircleIcon size={16} weight="bold" className="text-[#F87171]" />
           <span>Inject Outage Burst</span>
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#EF4444]/25 text-[#FCA5A5] font-bold">
             50 logs
@@ -80,9 +89,7 @@ export function HeaderHUD({
           }`}
           title={isPaused ? 'Resume live telemetry stream' : 'Pause live telemetry stream'}
         >
-          <span className="material-symbols-outlined text-[16px]">
-            {isPaused ? 'play_arrow' : 'pause'}
-          </span>
+          {isPaused ? <PlayIcon size={16} weight="bold" /> : <PauseIcon size={16} weight="bold" />}
           <span>{isPaused ? 'Resume Stream' : 'Pause Stream'}</span>
         </button>
 
@@ -95,7 +102,7 @@ export function HeaderHUD({
             }}
             className="px-3 py-1.5 rounded bg-[#E07A5F] text-[#080A09] font-bold hover:bg-[#E07A5F]/90 transition-all text-[12px] font-mono flex items-center gap-1.5 shadow-[0_0_12px_rgba(224,122,95,0.3)] tactile-btn"
           >
-            <span className="material-symbols-outlined text-[16px]">add</span>
+            <PlusIcon size={16} weight="bold" />
             <span>Inject Log</span>
           </button>
         )}
@@ -111,7 +118,7 @@ export function HeaderHUD({
           className="p-1.5 text-[#94A3B8] hover:text-[#F1F5F9] transition-colors rounded hover:bg-white/5"
           title="Engine Configuration"
         >
-          <span className="material-symbols-outlined text-[20px]">settings</span>
+          <GearIcon size={20} weight="bold" />
         </button>
 
         {/* Reset Counters Button */}
@@ -123,7 +130,7 @@ export function HeaderHUD({
           className="p-1.5 text-[#94A3B8] hover:text-[#E07A5F] transition-colors rounded hover:bg-white/5"
           title="Reset Telemetry Statistics"
         >
-          <span className="material-symbols-outlined text-[20px]">restart_alt</span>
+          <ArrowClockwiseIcon size={20} weight="bold" />
         </button>
       </div>
     </header>

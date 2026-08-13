@@ -1,6 +1,13 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import {
+  TerminalIcon,
+  MagnifyingGlassIcon,
+  TrashIcon,
+  CaretRightIcon,
+  CheckCircleIcon,
+} from '@phosphor-icons/react';
 import { RawLog, CriticalAlert } from '@/lib/types';
 import { cyberAudio } from '@/lib/audio';
 
@@ -75,7 +82,7 @@ export function TelemetryStreamPanel({
       <div className="p-4 border-b border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-black/40">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-[#84CC16]/20 border border-[#84CC16]/30 flex items-center justify-center text-[#84CC16]">
-            <span className="material-symbols-outlined text-[20px]">terminal</span>
+            <TerminalIcon size={20} weight="bold" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -91,7 +98,7 @@ export function TelemetryStreamPanel({
         {/* Search & Actions */}
         <div className="flex items-center gap-2">
           <div className="relative flex-1 sm:w-56 flex items-center">
-            <span className="material-symbols-outlined text-[16px] absolute left-3 text-zinc-400 pointer-events-none">search</span>
+            <MagnifyingGlassIcon size={16} weight="bold" className="absolute left-3 text-zinc-400 pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -109,7 +116,7 @@ export function TelemetryStreamPanel({
             className="p-2 rounded-lg border border-white/10 bg-black/40 hover:bg-red-500/10 text-red-400 transition-colors"
             title="Clear Ingest Buffer"
           >
-            <span className="material-symbols-outlined text-[18px]">delete</span>
+            <TrashIcon size={18} weight="bold" />
           </button>
         </div>
       </div>
@@ -142,7 +149,7 @@ export function TelemetryStreamPanel({
       <div ref={scrollRef} className="flex-1 overflow-y-auto bg-black/30 divide-y divide-white/5 font-mono text-xs">
         {visibleLogs.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-zinc-500 py-12">
-            <span className="material-symbols-outlined text-[36px] opacity-30 mb-2">terminal</span>
+            <TerminalIcon size={36} weight="bold" className="opacity-30 mb-2" />
             <p className="text-xs">No telemetry entries match the active filter</p>
           </div>
         ) : (
@@ -190,7 +197,7 @@ export function TelemetryStreamPanel({
                 <div className="flex items-center gap-2 shrink-0">
                   {isDispatched ? (
                     <span className="text-[10px] px-2 py-0.5 rounded bg-[#84CC16]/20 text-[#84CC16] border border-[#84CC16]/40 font-bold flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[12px]">verified</span>
+                      <CheckCircleIcon size={12} weight="bold" />
                       DISPATCHED
                     </span>
                   ) : (
@@ -198,9 +205,7 @@ export function TelemetryStreamPanel({
                       SUPPRESSED (duplicate)
                     </span>
                   )}
-                  <span className="material-symbols-outlined text-[16px] text-zinc-500 group-hover:text-white transition-colors">
-                    chevron_right
-                  </span>
+                  <CaretRightIcon size={16} weight="bold" className="text-zinc-500 group-hover:text-white transition-colors" />
                 </div>
               </div>
             );
@@ -211,7 +216,7 @@ export function TelemetryStreamPanel({
       {/* Terminal Footer Status */}
       <div className="p-3 border-t border-white/10 bg-black/40 flex items-center justify-between text-[10px] text-[#D1D1D6] font-mono">
         <div className="flex items-center gap-2">
-          <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-500' : 'bg-[#84CC16]'}`} />
+          <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-500' : 'bg-[#84CC16] text-[#84CC16] animate-status-pulse'}`} />
           <span>{isPaused ? 'BUFFER PAUSED' : 'BUFFER LIVE'}</span>
         </div>
         <div className="hidden md:flex items-center gap-3 text-[#64748B]">

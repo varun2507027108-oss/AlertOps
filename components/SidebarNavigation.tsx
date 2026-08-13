@@ -1,6 +1,19 @@
 'use client';
 
 import React from 'react';
+import {
+  LightningIcon,
+  BellIcon,
+  SquaresFourIcon,
+  ChartBarIcon,
+  SlidersIcon,
+  GearIcon,
+  SpeakerHighIcon,
+  SpeakerSlashIcon,
+  UserIcon,
+  ArrowLeftIcon,
+  WaveformIcon,
+} from '@phosphor-icons/react';
 import { cyberAudio } from '@/lib/audio';
 
 export type NavTab = 'stream' | 'cooldown' | 'alerts' | 'sandbox' | 'analytics' | 'config';
@@ -43,7 +56,7 @@ export function SidebarNavigation({
           className="w-9 h-9 rounded bg-[#84CC16]/15 flex items-center justify-center text-[#84CC16] mb-3 tactile-btn hover:bg-[#84CC16]/25 focus-visible:outline-none"
           title="AlertOps Ingest Stream"
         >
-          <span className="material-symbols-outlined text-[20px]">bolt</span>
+          <LightningIcon size={20} weight="bold" className="text-[#84CC16]" />
         </button>
 
         <button 
@@ -55,7 +68,7 @@ export function SidebarNavigation({
           }`}
           title="Telemetry Ingest Stream"
         >
-          <span className="material-symbols-outlined text-[20px]">stream</span>
+          <WaveformIcon size={20} weight="bold" />
         </button>
 
         <button 
@@ -67,7 +80,7 @@ export function SidebarNavigation({
           }`}
           title="Dispatched Alerts Feed"
         >
-          <span className="material-symbols-outlined text-[20px]">notifications</span>
+          <BellIcon size={20} weight="bold" />
           {recentAlertCount > 0 && (
             <span className="absolute top-1 right-1 w-2 h-2 bg-[#E07A5F] rounded-full" />
           )}
@@ -82,7 +95,7 @@ export function SidebarNavigation({
           }`}
           title="Cooldown Matrix"
         >
-          <span className="material-symbols-outlined text-[20px]">grid_view</span>
+          <SquaresFourIcon size={20} weight="bold" />
         </button>
 
         <button 
@@ -94,7 +107,7 @@ export function SidebarNavigation({
           }`}
           title="Metrics & Analytics"
         >
-          <span className="material-symbols-outlined text-[20px]">bar_chart</span>
+          <ChartBarIcon size={20} weight="bold" />
         </button>
 
         <button 
@@ -106,7 +119,7 @@ export function SidebarNavigation({
           }`}
           title="Similarity Tester (Levenshtein Sandbox)"
         >
-          <span className="material-symbols-outlined text-[20px]">tune</span>
+          <SlidersIcon size={20} weight="bold" />
         </button>
 
         <button 
@@ -118,7 +131,7 @@ export function SidebarNavigation({
           }`}
           title="Engine Configuration"
         >
-          <span className="material-symbols-outlined text-[20px]">settings</span>
+          <GearIcon size={20} weight="bold" />
         </button>
 
         <button
@@ -131,12 +144,12 @@ export function SidebarNavigation({
           }`}
           title={muted ? 'Unmute Audio' : 'Mute Audio'}
         >
-          <span className="material-symbols-outlined text-[20px]">{muted ? 'volume_off' : 'volume_up'}</span>
+          {muted ? <SpeakerSlashIcon size={20} weight="bold" /> : <SpeakerHighIcon size={20} weight="bold" />}
         </button>
 
         <div className="mt-auto pb-4 relative">
           <div className="w-8 h-8 rounded-full bg-zinc-800/80 border border-white/10 overflow-hidden flex items-center justify-center">
-            <span className="material-symbols-outlined text-[18px] text-zinc-300">person</span>
+            <UserIcon size={18} weight="bold" className="text-zinc-300" />
           </div>
           <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#84CC16] rounded-full border-2 border-[#050706]" />
         </div>
@@ -154,7 +167,7 @@ export function SidebarNavigation({
             onClick={(e) => { e.preventDefault(); handleNav('stream'); }} 
             className="flex items-center text-zinc-400 hover:text-white text-[11px] font-mono mb-2 transition-colors"
           >
-            <span className="material-symbols-outlined text-[14px] mr-1">arrow_back</span>
+            <ArrowLeftIcon size={14} weight="bold" className="mr-1" />
             All projects
           </a>
           <h2 className="font-bold text-[18px] text-white tracking-tight leading-tight">AlertOps</h2>
@@ -177,7 +190,7 @@ export function SidebarNavigation({
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[16px]">stream</span>
+                  <WaveformIcon size={16} weight="bold" />
                   <span>Ingest Stream</span>
                 </div>
               </button>
@@ -191,7 +204,7 @@ export function SidebarNavigation({
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[16px]">notifications</span>
+                  <BellIcon size={16} weight="bold" />
                   <span>Dispatched Alerts</span>
                 </div>
                 {recentAlertCount > 0 && (
@@ -210,7 +223,7 @@ export function SidebarNavigation({
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[16px]">grid_view</span>
+                  <SquaresFourIcon size={16} weight="bold" />
                   <span>Cooldown Matrix</span>
                 </div>
               </button>
@@ -224,7 +237,7 @@ export function SidebarNavigation({
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[16px]">bar_chart</span>
+                  <ChartBarIcon size={16} weight="bold" />
                   <span>Metrics &amp; Analytics</span>
                 </div>
               </button>
@@ -238,7 +251,7 @@ export function SidebarNavigation({
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[16px]">tune</span>
+                  <SlidersIcon size={16} weight="bold" />
                   <span>Similarity Tester</span>
                 </div>
               </button>

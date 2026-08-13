@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Terminal, X, Send } from 'lucide-react';
+import { TerminalIcon, XIcon, PaperPlaneTiltIcon } from '@phosphor-icons/react';
 import { CustomDropdown, DropdownOption } from '@/components/CustomDropdown';
 
 interface LogInjectorModalProps {
@@ -57,7 +57,7 @@ export function LogInjectorModal({ isOpen, theme = 'dark', onClose, onInject }: 
         <div className={`p-4.5 border-b flex items-center justify-between ${headerStyle}`}>
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
-              <Terminal className="w-4 h-4" />
+              <TerminalIcon size={16} weight="bold" />
             </div>
             <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-slate-200">
               Manual Telemetry Ingest
@@ -67,7 +67,7 @@ export function LogInjectorModal({ isOpen, theme = 'dark', onClose, onInject }: 
             onClick={onClose}
             className="p-1.5 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/5 text-slate-400 hover:text-slate-100 transition-colors tactile-btn"
           >
-            <X className="w-4 h-4" />
+            <XIcon size={16} weight="bold" />
           </button>
         </div>
 
@@ -121,7 +121,7 @@ export function LogInjectorModal({ isOpen, theme = 'dark', onClose, onInject }: 
               type="submit"
               className="px-4.5 py-2 rounded-xl text-xs font-mono font-bold bg-blue-600 hover:bg-blue-500 text-white border border-blue-400/40 shadow-[0_0_12px_rgba(59,130,246,0.3)] transition-all flex items-center gap-2 tactile-btn"
             >
-              <Send className="w-3.5 h-3.5" />
+              <PaperPlaneTiltIcon size={14} weight="bold" />
               <span>Inject Log Payload</span>
             </button>
           </div>

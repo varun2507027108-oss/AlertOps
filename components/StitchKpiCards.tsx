@@ -1,6 +1,12 @@
 'use client';
 
 import React from 'react';
+import {
+  WaveformIcon,
+  FunnelSimpleIcon,
+  PaperPlaneTiltIcon,
+  ArrowUpIcon,
+} from '@phosphor-icons/react';
 import { FilterStats } from '@/lib/types';
 import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 
@@ -22,7 +28,7 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
           <span className="text-[11px] text-[#94A3B8] uppercase tracking-widest font-bold font-mono">
             Total Alerts Received
           </span>
-          <span className="material-symbols-outlined text-[#94A3B8] text-[20px]">group</span>
+          <WaveformIcon size={20} weight="bold" className="text-[#94A3B8]" />
         </div>
         <div className="text-[36px] font-extrabold text-[#F1F5F9] font-mono leading-none tabular-nums">
           {stats.totalLogsReceived.toLocaleString()}
@@ -33,7 +39,7 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
             <InfoIconTooltip label="Every log line received across all monitored services, including duplicates and noise, before the filter engine runs." />
           </span>
           <span className="text-[#94A3B8] flex items-center bg-white/5 px-2 py-0.5 rounded font-medium text-[11px]">
-            <span className="material-symbols-outlined text-[13px] mr-0.5 text-[#94A3B8]">arrow_upward</span>
+            <ArrowUpIcon size={13} weight="bold" className="mr-0.5 text-[#94A3B8]" />
             {stats.currentLogRate} logs/s
           </span>
         </div>
@@ -56,7 +62,7 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
           <span className="text-[11px] text-[#94A3B8] uppercase tracking-widest font-bold font-mono">
             Duplicates Filtered Out
           </span>
-          <span className="material-symbols-outlined text-[#E07A5F] text-[20px]">web_traffic</span>
+          <FunnelSimpleIcon size={20} weight="bold" className="text-[#E07A5F]" />
         </div>
         <div className="flex items-center gap-3">
           <div className="text-[36px] font-extrabold text-[#F1F5F9] font-mono leading-none tabular-nums">
@@ -89,7 +95,7 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
           <span className="text-[11px] text-[#94A3B8] uppercase tracking-widest font-bold font-mono">
             Alerts Sent to Team
           </span>
-          <span className="material-symbols-outlined text-[#94A3B8] text-[20px]">timer</span>
+          <PaperPlaneTiltIcon size={20} weight="bold" className="text-[#94A3B8]" />
         </div>
         <div className="text-[36px] font-extrabold text-[#F1F5F9] font-mono leading-none tabular-nums">
           {stats.totalAlertsForwarded.toLocaleString()}
@@ -100,7 +106,7 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
             <InfoIconTooltip label="Real, deduplicated incidents forwarded to on-call via webhook." />
           </span>
           <span className="text-[#E07A5F] flex items-center bg-[#E07A5F]/10 px-2 py-0.5 rounded font-medium text-[11px]">
-            <span className="material-symbols-outlined text-[13px] mr-0.5">arrow_upward</span>
+            <ArrowUpIcon size={13} weight="bold" className="mr-0.5" />
             {stats.currentAlertRate} alerts/s
           </span>
         </div>

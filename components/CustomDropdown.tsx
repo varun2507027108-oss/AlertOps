@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Check } from 'lucide-react';
+import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react';
 import { cyberAudio } from '@/lib/audio';
 
 export interface DropdownOption {
@@ -73,8 +73,10 @@ export function CustomDropdown({
           {selectedOption?.icon && <span className="shrink-0">{selectedOption.icon}</span>}
           <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
         </div>
-        <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
+        <CaretDownIcon
+          size={14}
+          weight="bold"
+          className={`text-slate-400 shrink-0 transition-transform duration-200 ${
             isOpen ? 'rotate-180 text-blue-400' : ''
           }`}
         />
@@ -104,7 +106,7 @@ export function CustomDropdown({
                     {option.badge}
                   </span>
                 )}
-                {isSelected && <Check className="w-3.5 h-3.5 text-blue-400 shrink-0 ml-2" />}
+                {isSelected && <CheckIcon size={14} weight="bold" className="text-blue-400 shrink-0 ml-2" />}
               </div>
             );
           })}

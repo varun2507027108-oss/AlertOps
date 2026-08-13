@@ -112,3 +112,14 @@
   background: rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
 }
+
+/* Motion & Pulse Spec — DESIGN.md. Pulse + glow only, never spin/strobe. */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+  50%      { opacity: 0.55; box-shadow: 0 0 10px 2px currentColor; }
+}
+
+.animate-status-pulse {
+  animation: status-pulse 2s ease-in-out infinite;
+  color: currentColor;
+}

@@ -1,8 +1,8 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { FilterStats } from '@/lib/types';
-import { Zap, Clock, ShieldCheck, Activity, ArrowRight } from 'lucide-react';
+import { PulseIcon, ClockIcon, ShieldCheckIcon, ArrowRightIcon, LightningIcon } from '@phosphor-icons/react';
 
 interface MetricsCardsProps {
   stats: FilterStats;
@@ -36,7 +36,7 @@ export function MetricsCards({ stats, theme = 'dark' }: MetricsCardsProps) {
           <div>
             <div className="flex items-center justify-between text-xs text-zinc-400">
               <span className="font-medium uppercase tracking-wider">Ingested Telemetry</span>
-              <Activity className="w-4 h-4 text-emerald-400" />
+              <PulseIcon size={16} weight="bold" className="text-emerald-400" />
             </div>
 
             <div className="mt-3 flex items-baseline justify-between">
@@ -51,7 +51,7 @@ export function MetricsCards({ stats, theme = 'dark' }: MetricsCardsProps) {
 
           <div className="mt-3 pt-2.5 border-t border-[#232324] flex items-center justify-between text-[11px] text-zinc-400 font-mono">
             <span className="flex items-center gap-1.5 text-zinc-400">
-              <Zap className="w-3.5 h-3.5 text-emerald-400" /> Rate:
+              <LightningIcon size={14} weight="bold" className="text-emerald-400" /> Rate:
             </span>
             <span className="font-semibold text-zinc-200 tabular-nums">{rawLogsRate.toLocaleString()} logs/min</span>
           </div>
@@ -62,7 +62,7 @@ export function MetricsCards({ stats, theme = 'dark' }: MetricsCardsProps) {
           <div>
             <div className="flex items-center justify-between text-xs text-zinc-400">
               <span className="font-medium uppercase tracking-wider">Suppressed Duplicate Noise</span>
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheckIcon size={16} weight="bold" className="text-emerald-400" />
             </div>
 
             <div className="mt-3 flex items-baseline justify-between">
@@ -77,7 +77,7 @@ export function MetricsCards({ stats, theme = 'dark' }: MetricsCardsProps) {
 
           <div className="mt-3 pt-2.5 border-t border-[#232324] flex items-center justify-between text-[11px] text-zinc-400 font-mono">
             <span className="flex items-center gap-1.5 text-zinc-400">
-              <Clock className="w-3.5 h-3.5 text-emerald-400" /> Focus Time Saved:
+              <ClockIcon size={14} weight="bold" className="text-emerald-400" /> Focus Time Saved:
             </span>
             <span className="font-bold text-emerald-400 tabular-nums">~{estimatedHoursSaved} hrs/day</span>
           </div>
@@ -116,7 +116,7 @@ export function MetricsCards({ stats, theme = 'dark' }: MetricsCardsProps) {
           <div>
             <div className="flex items-center justify-between text-xs text-zinc-400">
               <span className="font-medium uppercase tracking-wider">Dispatched Incident Signals</span>
-              <ArrowRight className="w-4 h-4 text-amber-400" />
+              <ArrowRightIcon size={16} weight="bold" className="text-amber-400" />
             </div>
 
             <div className="mt-3 flex items-baseline justify-between">

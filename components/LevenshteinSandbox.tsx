@@ -1,7 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sliders, Sparkles, CheckCircle, XCircle, FlaskConical } from 'lucide-react';
+import {
+  SlidersIcon,
+  SparkleIcon,
+  CheckCircleIcon,
+  XCircleIcon,
+  FlaskIcon,
+} from '@phosphor-icons/react';
 import { calculateLevenshteinDistance, calculateSimilarityScore } from '@/lib/levenshtein';
 import { cyberAudio } from '@/lib/audio';
 import { InfoIconTooltip } from '@/components/InfoIconTooltip';
@@ -48,7 +54,7 @@ export function LevenshteinSandbox() {
       {/* Sandbox / Live-Impact Banner */}
       <div className="flex items-start gap-3 rounded-xl border border-amber-900/40 bg-amber-950/30 p-4">
         <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
-          <FlaskConical className="w-4 h-4 text-amber-400" />
+          <FlaskIcon size={16} weight="bold" className="text-amber-400" />
         </div>
         <div>
           <p className="text-xs font-bold text-amber-300 tracking-tight font-mono uppercase">
@@ -67,7 +73,7 @@ export function LevenshteinSandbox() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#232324] pb-4">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-[#2f2f2f] flex items-center justify-center text-amber-50">
-            <Sliders className="w-4 h-4" />
+            <SlidersIcon size={16} weight="bold" />
           </div>
           <div>
             <h2 className="text-base font-bold text-zinc-100 tracking-tight">Interactive Distance Evaluator</h2>
@@ -144,7 +150,7 @@ export function LevenshteinSandbox() {
         <div className="p-6 rounded-xl bg-[#0d0d0d] border border-[#232324] flex flex-col justify-between space-y-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 uppercase tracking-wider mb-4">
-              <Sparkles className="w-4 h-4 text-amber-500" />
+              <SparkleIcon size={16} weight="bold" className="text-amber-500" />
               <span>Levenshtein Calculation Result</span>
             </div>
 
@@ -180,9 +186,9 @@ export function LevenshteinSandbox() {
             }`}
           >
             {isMatch ? (
-              <CheckCircle className="w-7 h-7 shrink-0 text-amber-500" />
+              <CheckCircleIcon size={28} weight="bold" className="shrink-0 text-amber-500" />
             ) : (
-              <XCircle className="w-7 h-7 shrink-0 text-rose-500" />
+              <XCircleIcon size={28} weight="bold" className="shrink-0 text-rose-500" />
             )}
 
             <div>

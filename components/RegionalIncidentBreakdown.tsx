@@ -5,7 +5,7 @@ import { TELEMETRY_REGIONS } from '@/lib/telemetryData';
 import { TelemetryRegion } from '@/lib/types';
 import { cyberAudio } from '@/lib/audio';
 import { InfoIconTooltip } from '@/components/InfoIconTooltip';
-import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
+import { CaretUpDownIcon, ArrowUpIcon, ArrowDownIcon } from '@phosphor-icons/react';
 
 interface RegionalIncidentBreakdownProps {
   onSelectRegion?: (region: TelemetryRegion) => void;
@@ -16,12 +16,12 @@ type SortDir = 'asc' | 'desc';
 
 function SortIndicator({ column, sortKey, sortDir }: { column: SortKey; sortKey: SortKey | null; sortDir: SortDir }) {
   if (sortKey !== column) {
-    return <ArrowUpDown className="w-3 h-3 inline-block ml-1 opacity-40 align-[-1px]" />;
+    return <CaretUpDownIcon size={12} weight="bold" className="inline-block ml-1 opacity-40 align-[-1px]" />;
   }
   return sortDir === 'asc' ? (
-    <ArrowUp className="w-3 h-3 inline-block ml-1 text-[#84CC16] align-[-1px]" />
+    <ArrowUpIcon size={12} weight="bold" className="inline-block ml-1 text-[#84CC16] align-[-1px]" />
   ) : (
-    <ArrowDown className="w-3 h-3 inline-block ml-1 text-[#84CC16] align-[-1px]" />
+    <ArrowDownIcon size={12} weight="bold" className="inline-block ml-1 text-[#84CC16] align-[-1px]" />
   );
 }
 

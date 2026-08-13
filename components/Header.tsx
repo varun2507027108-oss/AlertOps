@@ -1,24 +1,24 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import {
-  Activity,
-  Play,
-  Pause,
-  Zap,
-  Settings,
-  PlusCircle,
-  RefreshCw,
-  LayoutGrid,
-  Filter,
-  Sun,
-  Moon,
-  GitCompare,
-  Sliders,
-  BellOff,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+  PulseIcon,
+  PlayIcon,
+  PauseIcon,
+  LightningIcon,
+  GearIcon,
+  PlusCircleIcon,
+  ArrowClockwiseIcon,
+  SquaresFourIcon,
+  FunnelIcon,
+  SunIcon,
+  MoonIcon,
+  GitDiffIcon,
+  SlidersIcon,
+  BellSlashIcon,
+  SpeakerHighIcon,
+  SpeakerSlashIcon,
+} from '@phosphor-icons/react';
 import { FilterConfig, FilterStats } from '@/lib/types';
 import { cyberAudio } from '@/lib/audio';
 
@@ -107,7 +107,7 @@ export function Header({
                 ? 'bg-slate-900 border-slate-900 text-white'
                 : 'bg-emerald-950/80 border-emerald-800 text-emerald-400'
             }`}>
-              <Filter className="w-4 h-4" strokeWidth={2} />
+              <FunnelIcon size={16} weight="bold" />
             </div>
             <div>
               <div className="flex items-center gap-2.5">
@@ -136,7 +136,7 @@ export function Header({
                 }`}>
                   {connected ? 'Socket Connected' : 'Disconnected'}
                 </span>
-                <span className="text-slate-600">•</span>
+                <span className="text-slate-600">â€¢</span>
                 <span className="text-slate-400 font-mono text-[10px]">{config.generatorIntervalMs}ms Ingest Window</span>
               </div>
             </div>
@@ -174,7 +174,7 @@ export function Header({
               <span className="text-[10px] text-slate-400 block uppercase font-medium">Ingest</span>
               <span className="font-bold text-slate-200 tabular-nums">{rawLogsRate.toLocaleString()}<span className="text-[10px] text-slate-400 font-normal">/m</span></span>
             </div>
-            <span className="text-slate-500 font-semibold text-xs">→</span>
+            <span className="text-slate-500 font-semibold text-xs">â†’</span>
             <div>
               <span className="text-[10px] text-slate-400 block uppercase font-medium">Dispatched</span>
               <span className="font-bold text-amber-400 tabular-nums">{alertRate.toLocaleString()}<span className="text-[10px] text-slate-400 font-normal">/m</span></span>
@@ -196,7 +196,7 @@ export function Header({
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Activity className="w-3.5 h-3.5" strokeWidth={2} />
+              <PulseIcon size={14} weight="bold" />
               <span>Operations</span>
             </button>
 
@@ -210,7 +210,7 @@ export function Header({
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <BellOff className="w-3.5 h-3.5" strokeWidth={2} />
+              <BellSlashIcon size={14} weight="bold" />
               <span>Cooldown Matrix</span>
               {stats && stats.totalAlertsSuppressed > 0 && (
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-status-pulse" />
@@ -225,7 +225,7 @@ export function Header({
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <LayoutGrid className="w-3.5 h-3.5" strokeWidth={2} />
+              <SquaresFourIcon size={14} weight="bold" />
               <span>Analytics</span>
             </button>
 
@@ -237,7 +237,7 @@ export function Header({
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <GitCompare className="w-3.5 h-3.5" strokeWidth={2} />
+              <GitDiffIcon size={14} weight="bold" />
               <span>Sandbox</span>
             </button>
 
@@ -249,7 +249,7 @@ export function Header({
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Sliders className="w-3.5 h-3.5" strokeWidth={2} />
+              <SlidersIcon size={14} weight="bold" />
               <span>Config</span>
             </button>
           </div>
@@ -270,7 +270,7 @@ export function Header({
               }`}
               title={generatorActive ? 'Pause Telemetry Ingest (Space)' : 'Resume Telemetry Ingest (Space)'}
             >
-              {generatorActive ? <Pause className="w-3.5 h-3.5 text-amber-400" /> : <Play className="w-3.5 h-3.5 text-emerald-400" />}
+              {generatorActive ? <PauseIcon size={14} weight="bold" className="text-amber-400" /> : <PlayIcon size={14} weight="bold" className="text-emerald-400" />}
               <span>{generatorActive ? 'Pause' : 'Resume'}</span>
             </button>
 
@@ -284,7 +284,7 @@ export function Header({
               }`}
               title="Simulate 50 identical error logs spiking at once (Alt+B)"
             >
-              <Zap className="w-3.5 h-3.5 text-rose-400 animate-status-pulse" />
+              <LightningIcon size={14} weight="bold" className="text-rose-400 animate-status-pulse" />
               <span>Outage Burst (50)</span>
             </button>
 
@@ -294,7 +294,7 @@ export function Header({
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold border tactile-btn flex items-center gap-1.5 ${btnStyle}`}
               title="Inject custom log payload (Alt+I)"
             >
-              <PlusCircle className="w-3.5 h-3.5 text-emerald-400" />
+              <PlusCircleIcon size={14} weight="bold" className="text-emerald-400" />
               <span className="hidden sm:inline">Inject</span>
             </button>
 
@@ -306,7 +306,7 @@ export function Header({
               }`}
               title={audioEnabled ? 'Mute Audio Feedback' : 'Enable Audio Feedback'}
             >
-              {audioEnabled ? <Volume2 className="w-4 h-4 text-emerald-400" /> : <VolumeX className="w-4 h-4 text-slate-500" />}
+              {audioEnabled ? <SpeakerHighIcon size={16} weight="bold" className="text-emerald-400" /> : <SpeakerSlashIcon size={16} weight="bold" className="text-slate-500" />}
             </button>
 
             {/* Theme Toggle */}
@@ -316,7 +316,7 @@ export function Header({
                 className={`p-2 rounded-xl border tactile-btn ${btnStyle}`}
                 title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
               >
-                {isLight ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-slate-300" />}
+                {isLight ? <SunIcon size={16} weight="bold" className="text-amber-500" /> : <MoonIcon size={16} weight="bold" className="text-slate-300" />}
               </button>
             )}
 
@@ -326,7 +326,7 @@ export function Header({
               className={`p-2 rounded-xl border tactile-btn ${btnStyle}`}
               title="Filter Engine Configuration (Alt+S)"
             >
-              <Settings className="w-4 h-4 text-slate-300" />
+              <GearIcon size={16} weight="bold" className="text-slate-300" />
             </button>
 
             {/* Reset */}
@@ -335,7 +335,7 @@ export function Header({
               className={`p-2 rounded-xl border tactile-btn ${btnStyle}`}
               title="Reset Telemetry Metrics"
             >
-              <RefreshCw className="w-4 h-4 text-slate-400 hover:text-amber-400" />
+              <ArrowClockwiseIcon size={16} weight="bold" className="text-slate-400 hover:text-amber-400" />
             </button>
           </div>
         </div>

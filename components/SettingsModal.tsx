@@ -1,8 +1,8 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { FilterConfig } from '@/lib/types';
-import { Settings, X, Sliders, Clock, Radio, Send, Check } from 'lucide-react';
+import { GearIcon, XIcon, SlidersIcon, ClockIcon, RadioIcon, PaperPlaneTiltIcon, CheckIcon } from '@phosphor-icons/react';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -54,7 +54,7 @@ export function SettingsModal({ isOpen, config, theme = 'dark', onClose, onSave 
         <div className={`p-4.5 border-b flex items-center justify-between ${headerStyle}`}>
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-[#121520] border border-[#1e2333] text-cyan-400">
-              <Settings className="w-4.5 h-4.5" />
+              <GearIcon size={18} weight="bold" />
             </div>
             <h3 className="text-xs font-bold font-mono uppercase tracking-wider">
               Filter Engine Configuration
@@ -64,7 +64,7 @@ export function SettingsModal({ isOpen, config, theme = 'dark', onClose, onSave 
             onClick={onClose}
             className="p-1.5 rounded-xl border border-transparent hover:border-[#1e2333] hover:bg-[#121520] text-slate-400 hover:text-slate-100 transition-colors"
           >
-            <X className="w-4 h-4" />
+            <XIcon size={16} weight="bold" />
           </button>
         </div>
 
@@ -74,7 +74,7 @@ export function SettingsModal({ isOpen, config, theme = 'dark', onClose, onSave 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="font-bold flex items-center gap-2 font-sans text-slate-200">
-                <Sliders className="w-4 h-4 text-emerald-400" />
+                <SlidersIcon size={16} weight="bold" className="text-emerald-400" />
                 Levenshtein Match Threshold
               </label>
               <span className="px-2.5 py-0.5 rounded border bg-emerald-950/60 border-emerald-800 text-emerald-400 font-bold">
@@ -98,7 +98,7 @@ export function SettingsModal({ isOpen, config, theme = 'dark', onClose, onSave 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="font-bold flex items-center gap-2 font-sans text-slate-200">
-                <Clock className="w-4 h-4 text-cyan-400" />
+                <ClockIcon size={16} weight="bold" className="text-cyan-400" />
                 Adaptive Suppression Window
               </label>
               <span className="px-2.5 py-0.5 rounded border bg-cyan-950/60 border-cyan-800 text-cyan-400 font-bold">
@@ -123,7 +123,7 @@ export function SettingsModal({ isOpen, config, theme = 'dark', onClose, onSave 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="font-bold flex items-center gap-2 font-sans text-slate-200">
-                <Radio className="w-4 h-4 text-amber-400" />
+                <RadioIcon size={16} weight="bold" className="text-amber-400" />
                 Telemetry Ingest Stream Speed
               </label>
               <span className="px-2.5 py-0.5 rounded border bg-amber-950/60 border-amber-800 text-amber-400 font-bold">
@@ -148,7 +148,7 @@ export function SettingsModal({ isOpen, config, theme = 'dark', onClose, onSave 
           <div className="space-y-2 border-t border-[#1e2333] pt-4">
             <div className="flex items-center justify-between">
               <label className="font-bold flex items-center gap-2 font-sans text-slate-200">
-                <Send className="w-4 h-4 text-indigo-400" />
+                <PaperPlaneTiltIcon size={16} weight="bold" className="text-indigo-400" />
                 Discord Webhook Forwarding
               </label>
               <button
@@ -189,7 +189,7 @@ export function SettingsModal({ isOpen, config, theme = 'dark', onClose, onSave 
               type="submit"
               className="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-cyan-600 hover:bg-cyan-500 text-white border border-cyan-400 transition-colors flex items-center gap-1.5"
             >
-              <Check className="w-4 h-4" />
+              <CheckIcon size={16} weight="bold" />
               Save Configuration
             </button>
           </div>

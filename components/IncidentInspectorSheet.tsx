@@ -2,7 +2,15 @@
 
 import React from 'react';
 import { RawLog, CriticalAlert } from '@/lib/types';
-import { X, ShieldAlert, FileText, Code, Clock, Server, Layers } from 'lucide-react';
+import {
+  XIcon,
+  ShieldWarningIcon,
+  FileTextIcon,
+  CodeIcon,
+  ClockIcon,
+  HardDrivesIcon,
+  StackIcon,
+} from '@phosphor-icons/react';
 import { cyberAudio } from '@/lib/audio';
 import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 
@@ -29,7 +37,7 @@ export function IncidentInspectorSheet({ item, onClose }: IncidentInspectorSheet
           <div className="flex items-center justify-between border-b border-[#232324] pb-4">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-[#2f2f2f] flex items-center justify-center text-amber-50">
-                <ShieldAlert className="w-4 h-4" />
+                <ShieldWarningIcon size={16} weight="bold" />
               </div>
               <div>
                 <h3 className="text-base font-bold text-zinc-100 tracking-tight">
@@ -46,7 +54,7 @@ export function IncidentInspectorSheet({ item, onClose }: IncidentInspectorSheet
               }}
               className="p-1.5 rounded-lg border border-[#2f2f2f] bg-[#212121] hover:bg-[#2f2f2f] text-zinc-400 hover:text-zinc-100 transition-colors tactile-btn"
             >
-              <X className="w-4 h-4" />
+              <XIcon size={16} weight="bold" />
             </button>
           </div>
 
@@ -55,7 +63,7 @@ export function IncidentInspectorSheet({ item, onClose }: IncidentInspectorSheet
             <div className="p-3 rounded-xl bg-[#171717] border border-[#232324] space-y-1">
               <span className="text-[10px] text-zinc-500 uppercase font-semibold">Origin Service</span>
               <div className="font-bold text-zinc-100 flex items-center gap-1.5">
-                <Server className="w-3.5 h-3.5 text-zinc-400" />
+                <HardDrivesIcon size={14} weight="bold" className="text-zinc-400" />
                 <span>{item.serviceName}</span>
               </div>
             </div>
@@ -72,7 +80,7 @@ export function IncidentInspectorSheet({ item, onClose }: IncidentInspectorSheet
           {/* Log Message Box */}
           <div className="space-y-2">
             <label className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
-              <FileText className="w-3.5 h-3.5 text-zinc-400" />
+              <FileTextIcon size={14} weight="bold" className="text-zinc-400" />
               Raw Message Payload
             </label>
             <div className="p-4 rounded-xl bg-[#171717] border border-[#232324] font-mono text-xs text-zinc-200 leading-relaxed break-words">
@@ -85,7 +93,7 @@ export function IncidentInspectorSheet({ item, onClose }: IncidentInspectorSheet
             <div className="p-4 rounded-xl bg-amber-950/60 border border-amber-900/80 space-y-3">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-amber-300 font-semibold uppercase flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-amber-500" />
+                  <StackIcon size={16} weight="bold" className="text-amber-500" />
                   Suppressed Duplicate Count:
                 </span>
                 <span className="text-zinc-100 font-bold text-sm">×{item.duplicateCount}</span>
@@ -104,7 +112,7 @@ export function IncidentInspectorSheet({ item, onClose }: IncidentInspectorSheet
           {/* Raw JSON Payload Explorer */}
           <div className="space-y-2">
             <label className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
-              <Code className="w-3.5 h-3.5 text-zinc-400" />
+              <CodeIcon size={14} weight="bold" className="text-zinc-400" />
               JSON Object Inspection
             </label>
             <pre className="p-4 rounded-xl bg-stone-900 border border-stone-800 font-mono text-[11px] text-amber-300 overflow-x-auto">
@@ -116,7 +124,7 @@ export function IncidentInspectorSheet({ item, onClose }: IncidentInspectorSheet
         {/* Footer Timestamp */}
         <div className="pt-4 border-t border-[#232324] flex items-center justify-between text-[11px] font-mono text-zinc-500">
           <div className="flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-zinc-500" />
+            <ClockIcon size={14} weight="bold" className="text-zinc-500" />
             <span>Logged: {timeStr}</span>
           </div>
           <button

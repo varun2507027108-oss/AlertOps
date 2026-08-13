@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { FunnelIcon, BracketsAngleIcon, GaugeIcon, PaperPlaneTiltIcon } from '@phosphor-icons/react';
 
 interface PipelineDividerProps {
   levenshteinThreshold?: number;
@@ -28,28 +29,28 @@ export function PipelineDivider({
       id: 0,
       title: 'Grouping',
       subtitle: 'Raw Ingest',
-      icon: 'filter_alt',
+      icon: <FunnelIcon size={22} weight="bold" />,
       detail: 'Aggregates raw telemetry events by serviceName & errorCode',
     },
     {
       id: 1,
       title: 'Match',
       subtitle: `Pattern (Dist < ${levenshteinThreshold})`,
-      icon: 'join_inner',
+      icon: <BracketsAngleIcon size={22} weight="bold" />,
       detail: 'Levenshtein edit distance calculates similarity score',
     },
     {
       id: 2,
       title: 'Rate Limit',
       subtitle: `Cooldown (${suppressionWindowSec}s)`,
-      icon: 'speed',
+      icon: <GaugeIcon size={22} weight="bold" />,
       detail: 'Mutes repetitive noise within the active suppression window',
     },
     {
       id: 3,
       title: 'Dispatch',
       subtitle: 'Clean Output',
-      icon: 'send',
+      icon: <PaperPlaneTiltIcon size={22} weight="bold" />,
       detail: 'Forwards actionable critical alerts to Discord / Webhooks',
     },
   ];
@@ -73,7 +74,7 @@ export function PipelineDivider({
                   : 'bg-[#0f1411] border border-white/10 text-[#94A3B8] group-hover/step:text-[#F1F5F9] group-hover/step:border-white/20'
               }`}
             >
-              <span className="material-symbols-outlined text-[22px]">{step.icon}</span>
+              <span className="flex items-center justify-center">{step.icon}</span>
             </div>
 
             <div className={`text-[13px] font-semibold ${isActive ? 'text-[#F1F5F9]' : 'text-[#94A3B8]'}`}>

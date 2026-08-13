@@ -2,7 +2,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { CriticalAlert } from '@/lib/types';
-import { Grid, Clock, CheckCircle2, ChevronRight, ChevronDown, Filter, ExternalLink, ShieldAlert, AlertTriangle, Activity } from 'lucide-react';
+import {
+  GridFourIcon,
+  CheckCircleIcon,
+  CaretDownIcon,
+  CaretRightIcon,
+  FunnelIcon,
+  ArrowSquareOutIcon,
+  PulseIcon,
+} from '@phosphor-icons/react';
 import { cyberAudio } from '@/lib/audio';
 import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 
@@ -52,7 +60,7 @@ export function CooldownMatrixGrid({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#232324] pb-4">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-900 text-amber-400 flex items-center justify-center shrink-0">
-            <Grid className="w-4 h-4" />
+            <GridFourIcon size={16} weight="bold" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
@@ -72,12 +80,12 @@ export function CooldownMatrixGrid({
         {/* Console Summary Telemetry */}
         <div className="flex items-center gap-4 text-xs font-mono text-zinc-400 bg-[#141414] px-3 py-2 rounded-xl border border-[#232324] self-start lg:self-auto">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-amber-500 text-amber-500 animate-status-pulse" />
             <span>Active Cooldowns: <strong className="text-zinc-100">{alerts.length}</strong></span>
           </div>
           <span className="text-zinc-700">|</span>
           <div className="flex items-center gap-1.5 text-zinc-300">
-            <Activity className="w-3.5 h-3.5 text-emerald-400" />
+            <PulseIcon size={14} weight="bold" className="text-emerald-400" />
             <span>Suppressed Traces: <strong className="text-emerald-400">×{totalMutedTraces}</strong></span>
           </div>
         </div>
@@ -87,7 +95,7 @@ export function CooldownMatrixGrid({
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-1.5 text-xs font-mono">
           <span className="text-zinc-500 mr-1 flex items-center gap-1">
-            <Filter className="w-3 h-3 text-zinc-400" /> Filter:
+            <FunnelIcon size={12} weight="bold" className="text-zinc-400" /> Filter:
           </span>
           
           <button
@@ -109,7 +117,7 @@ export function CooldownMatrixGrid({
                 : 'bg-[#171717] text-zinc-400 border border-[#232324] hover:text-rose-400'
             }`}
           >
-            <ShieldAlert className="w-3 h-3 text-rose-400" />
+            <span className="text-[10px] leading-none">▲</span>
             CRITICAL 500+ ({countCritical})
           </button>
 
@@ -121,7 +129,7 @@ export function CooldownMatrixGrid({
                 : 'bg-[#171717] text-zinc-400 border border-[#232324] hover:text-amber-400'
             }`}
           >
-            <AlertTriangle className="w-3 h-3 text-amber-400" />
+            <span className="text-[10px] leading-none">⚠</span>
             RATE LIMIT 429 ({countRateLimit})
           </button>
 
@@ -145,7 +153,7 @@ export function CooldownMatrixGrid({
       {/* Incident Matrix Table */}
       {alerts.length === 0 ? (
         <div className="flex-1 flex flex-col items-center justify-center text-zinc-500 py-16">
-          <CheckCircle2 className="w-12 h-12 text-emerald-500 mb-3" />
+          <CheckCircleIcon size={48} weight="bold" className="text-emerald-500 mb-3" />
           <h3 className="text-sm font-bold text-zinc-200 font-sans">All Microservice Channels Nominal</h3>
           <p className="text-xs text-zinc-500 mt-1 max-w-sm text-center font-sans">
             No active incident bursts currently being attenuated in the sliding {windowSec}s window.
@@ -206,7 +214,7 @@ export function CooldownMatrixGrid({
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`w-2 h-2 rounded-full shrink-0 ${
-                            isCritical ? 'bg-rose-500 animate-pulse' : isRateLimit ? 'bg-amber-500' : 'bg-emerald-500'
+                            isCritical ? 'bg-rose-500 text-rose-500 animate-status-pulse' : isRateLimit ? 'bg-amber-500 text-amber-500' : 'bg-emerald-500'
                           }`}
                         />
                         <span
@@ -276,9 +284,9 @@ export function CooldownMatrixGrid({
                       {/* Expand / Inspect Action */}
                       <div className="flex items-center justify-end gap-1 text-zinc-400">
                         {isExpanded ? (
-                          <ChevronDown className="w-4 h-4 text-amber-400" />
+                          <CaretDownIcon size={16} weight="bold" className="text-amber-400" />
                         ) : (
-                          <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+                          <CaretRightIcon size={16} weight="bold" className="text-zinc-500 group-hover:text-zinc-300 transition-colors" />
                         )}
                       </div>
                     </div>
@@ -310,7 +318,7 @@ export function CooldownMatrixGrid({
                               className="px-3 py-1 rounded bg-amber-500 text-zinc-950 font-bold hover:bg-amber-400 transition-colors flex items-center gap-1.5 text-xs tactile-btn"
                             >
                               <span>INSPECT TRACE</span>
-                              <ExternalLink className="w-3.5 h-3.5" />
+                              <ArrowSquareOutIcon size={14} weight="bold" />
                             </button>
                           </div>
                         </div>
