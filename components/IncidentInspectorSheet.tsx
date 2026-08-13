@@ -4,6 +4,7 @@ import React from 'react';
 import { RawLog, CriticalAlert } from '@/lib/types';
 import { X, ShieldAlert, FileText, Code, Clock, Server, Layers } from 'lucide-react';
 import { cyberAudio } from '@/lib/audio';
+import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 
 interface IncidentInspectorSheetProps {
   item: RawLog | CriticalAlert | null;
@@ -85,13 +86,16 @@ export function IncidentInspectorSheet({ item, onClose }: IncidentInspectorSheet
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-amber-300 font-semibold uppercase flex items-center gap-1.5">
                   <Layers className="w-4 h-4 text-amber-500" />
-                  Muted Duplicate Count:
+                  Suppressed Duplicate Count:
                 </span>
                 <span className="text-zinc-100 font-bold text-sm">×{item.duplicateCount}</span>
               </div>
 
               <div className="flex items-center justify-between text-xs font-mono border-t border-amber-900/80 pt-2">
-                <span className="text-zinc-400">Levenshtein Similarity:</span>
+                <span className="text-zinc-400 flex items-center gap-1.5">
+                  Levenshtein Similarity:
+                  <InfoIconTooltip label="Similarity to the previously seen sibling incident, measured by Levenshtein edit distance. Higher = more likely a duplicate." />
+                </span>
                 <span className="text-zinc-100 font-bold">{(item.similarityScore * 100).toFixed(0)}%</span>
               </div>
             </div>

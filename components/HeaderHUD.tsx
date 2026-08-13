@@ -51,17 +51,20 @@ export function HeaderHUD({
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
-        {/* Outage Burst (50) */}
+        {/* Inject Outage Burst */}
         <button
           onClick={() => {
             cyberAudio.playAlert();
             onInjectBurst();
           }}
-          className="px-3 py-1.5 rounded text-[#E07A5F] hover:bg-[#E07A5F]/10 transition-all text-[12px] font-mono font-semibold flex items-center gap-1.5 border border-[#E07A5F]/30 relative tactile-btn"
-          title="Inject 50 simulated outage error logs"
+          className="px-3 py-1.5 rounded text-[#FCA5A5] hover:bg-[#EF4444]/20 hover:text-white transition-all text-[12px] font-mono font-semibold flex items-center gap-1.5 border border-[#EF4444]/50 bg-[#EF4444]/10 relative tactile-btn shadow-[0_0_10px_rgba(239,68,68,0.15)]"
+          title="Inject 50 simulated outage error logs to test the filter engine"
         >
-          <span className="material-symbols-outlined text-[16px] text-[#E07A5F]">warning</span>
-          <span>Outage Burst (50)</span>
+          <span className="material-symbols-outlined text-[16px] text-[#F87171]">warning</span>
+          <span>Inject Outage Burst</span>
+          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#EF4444]/25 text-[#FCA5A5] font-bold">
+            50 logs
+          </span>
         </button>
 
         {/* Pause/Resume Stream */}

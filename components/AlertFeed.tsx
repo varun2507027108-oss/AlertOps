@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { CriticalAlert } from '@/lib/types';
 import { CustomDropdown } from '@/components/CustomDropdown';
+import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 
 interface AlertFeedProps {
   alerts: CriticalAlert[];
@@ -254,13 +255,13 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                 >
                   <div className="flex items-start md:items-center gap-2.5 flex-1 min-w-0">
                     {/* Error Code Tag */}
-                    <span className="shrink-0 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-md border bg-rose-950/80 border-rose-800 text-rose-300 flex items-center gap-1">
+                    <span className="shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border bg-rose-950/80 border-rose-800 text-rose-300 flex items-center gap-1">
                       <AlertTriangle className="w-3.5 h-3.5" />
                       ERR_{alert.errorCode}
                     </span>
 
                     {/* Service Name Badge */}
-                    <span className="shrink-0 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-md border bg-blue-500/10 border-blue-500/20 text-blue-400 flex items-center gap-1">
+                    <span className="shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border bg-blue-500/10 border-blue-500/20 text-blue-400 flex items-center gap-1">
                       <Server className="w-3.5 h-3.5 text-blue-400/70" />
                       {alert.serviceName}
                     </span>
@@ -273,8 +274,8 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
 
                   {/* Right Metadata Badges */}
                   <div className="flex items-center gap-2 text-[11px] shrink-0">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border bg-emerald-950/80 border-emerald-800 text-emerald-400">
-                      ×{alert.duplicateCount + 1} Muted
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-white/5 border-white/10 text-[#64748B]">
+                      ×{alert.duplicateCount + 1} SUPPRESSED (duplicate)
                     </span>
 
                     <span className="text-slate-400 text-[10px] font-mono flex items-center gap-1">
@@ -310,6 +311,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                         <p className="text-[11px] font-bold mt-0.5 text-amber-400 flex items-center gap-1">
                           <GitCompare className="w-3.5 h-3.5" />
                           {alert.similarityScore} chars ({stringMatchPercent}% match)
+                          <InfoIconTooltip label="Number of character edits needed to turn the previously seen incident message into this one. Lower = more similar = stronger duplicate signal." />
                         </p>
                       </div>
 
@@ -350,7 +352,7 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
 
                         {alert.lastSeenMessage && alert.lastSeenMessage !== alert.message && (
                           <div className="p-2.5 rounded-lg bg-black/50 border border-white/10">
-                            <span className="text-[10px] font-bold text-blue-400 mr-2 uppercase">MUTED VARIATION:</span>
+                            <span className="text-[10px] font-bold text-blue-400 mr-2 uppercase">SUPPRESSED VARIATION:</span>
                             <span className="text-slate-300">{alert.lastSeenMessage}</span>
                           </div>
                         )}
@@ -449,8 +451,8 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
                 </p>
                 <div className="grid grid-cols-2 gap-2 text-[10px] font-mono pt-2 border-t border-[#3f4147]">
                   <div>
-                    <span className="text-[#a3a6aa] block">Muted Duplicates</span>
-                    <span className="font-bold text-emerald-400">×{previewWebhookAlert.duplicateCount + 1} Spam Muted</span>
+                    <span className="text-[#a3a6aa] block">Suppressed Duplicates</span>
+                    <span className="font-bold text-emerald-400">×{previewWebhookAlert.duplicateCount + 1} Suppressed</span>
                   </div>
                   <div>
                     <span className="text-[#a3a6aa] block">Levenshtein Filter</span>

@@ -23,6 +23,7 @@ AlertOps uses a **Dark Moss & Glassmorphism** color scheme paired with tactical 
 | **500 Critical Error / Alert** | Crimson Red | `#EF4444` (`text-rose-400` / `bg-rose-950/80`) | 500 error code badges, emergency outage burst triggers |
 | **429 Rate Limit / Warning** | Warm Amber | `#F59E0B` (`text-amber-400` / `bg-amber-950/80`) | 429 rate-limiting tags, Levenshtein match distance highlights |
 | **Suppressed Noise / Muted Log** | Tactical Slate | `#64748B` (`text-slate-400` / `bg-white/5`) | Suppressed duplicate counter, muted stream entries, background labels |
+| **Attenuation Stat Accent** | Copper | `#E07A5F` (`copper-badge` class) | "noise muted" percentage badge on KPI cards, attenuation-only stat highlights |
 
 ---
 
@@ -101,12 +102,43 @@ Buttons and interactive inputs utilize responsive hover transforms and click com
 | Component | Responsibilities | Key Design Tokens |
 | :--- | :--- | :--- |
 | **`HeaderHUD.tsx`** | Top navigation bar, live status stream controls, and emergency outage burst trigger | `.glass-panel`, `#84CC16` Live Badge, Crimson Outage Button |
-| **`StitchKpiCards.tsx`** | High-level metrics for Ingest Count, Noise Attenuation Rate %, and Dispatched Signals | 4-column metric grid, gradient glow borders, monospace value counters |
+| **`StitchKpiCards.tsx`** | Three plain-language summary cards (Total Alerts Received, Duplicates Filtered Out, Alerts Sent to Team) | 3-column metric grid, glass-panel surfaces, copper noise-muted badge, `InfoIconTooltip` on filtered/forwarded cards |
 | **`LiveChart.tsx`** | Real-time Recharts area chart comparing Raw Ingest vs Forwarded Signals | Gradient fill `#84CC16` & `#EF4444`, responsive container, custom tooltip |
 | **`TelemetryStreamPanel.tsx`** | Ingest buffer showing unmuted raw telemetry error traces | Monospace terminal, `Search` icon flex-centered, filter segmented pills |
 | **`AlertFeed.tsx`** | Actionable forwarded signal feed with inline expanders and silencers | Sapphire service badges, Levenshtein distance match %, JSON/CSV export actions |
 | **`CooldownMatrixGrid.tsx`** | Grid showing per-service rate limits, suppression windows, and active cooldown states | Service cards, status progress meters, hover glow states |
 | **`LogInjectorModal.tsx`** | Manual test payload injection modal | Dark backdrop `bg-black/80`, centered inputs, blue submit button |
+| **`InfoIconTooltip`** | 14px info icon revealing a plain-language explanation popover on hover/focus | Slate `#94A3B8` icon, glass popover `.glass-panel` + `text-[11px]`, max-w `240px`, appears below icon |
+| **`CriticalNowPanel.tsx`** | Top-of-dashboard panel showing top 3–5 unmuted incidents | Severity ordering rule, crimson rank numbers, `glass-panel` surface |
+
+---
+
+## 📐 Semantic Rules (Enforced)
+
+### Severity Ordering Rule
+Sort incidents/alerts by: **Critical 500+ (crimson) → Rate Limit 429 (amber) → Other codes (moss)**, ties broken by most recent timestamp first.
+
+### Action vs. Stat Distinction
+- **Actions** are `tactile-btn` bordered buttons with hover transform/audio click.
+- **Stats** are plain mono text/counters — never rendered as buttons.
+- A control that performs an operation (e.g. Outage Burst) must look like a button, not a stat pill.
+
+### No Bare Unexplained Numbers Rule
+Every numeric metric must carry a plain-language caption and/or an `InfoIconTooltip` explaining what the number means.
+
+### Badge/Pill Spec (Single Source)
+All status badges/pills use: `text-[10px]`, `font-mono`, `font-bold`, `px-2 py-0.5`, `rounded-md`, color from the Tactical Accents table. No per-component hue drift.
+
+### Muted vs Dispatched Legend Rule
+Wherever SUPPRESSED and DISPATCHED states appear together, render a one-line legend:
+`● SUPPRESSED = duplicate of an active incident · ● DISPATCHED = unique incident sent to team`
+
+### KPI Card Labels (Plain Language)
+| Internal Term | UI Label | Caption |
+| :--- | :--- | :--- |
+| RAW TELEMETRY INGEST | **Total Alerts Received** | raw signals from all services |
+| ATTENUATED NOISE | **Duplicates Filtered Out** | redundant error traces muted (+ tooltip) |
+| DISPATCHED ALERTS | **Alerts Sent to Team** | unique alerts forwarded (+ tooltip) |
 
 ---
 

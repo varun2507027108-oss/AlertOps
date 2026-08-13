@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { CriticalAlert } from '@/lib/types';
 import { Grid, Clock, CheckCircle2, ChevronRight, ChevronDown, Filter, ExternalLink, ShieldAlert, AlertTriangle, Activity } from 'lucide-react';
 import { cyberAudio } from '@/lib/audio';
+import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 
 interface CooldownMatrixGridProps {
   alerts: CriticalAlert[];
@@ -11,7 +12,7 @@ interface CooldownMatrixGridProps {
   onSelectAlert: (alert: CriticalAlert) => void;
 }
 
-type FilterCategory = 'ALL' | 'CRITICAL' | 'RATE_LIMIT' | 'MUTED';
+type FilterCategory = 'ALL' | 'CRITICAL' | 'RATE_LIMIT' | 'SUPPRESSED';
 
 export function CooldownMatrixGrid({
   alerts,
@@ -37,13 +38,13 @@ export function CooldownMatrixGrid({
   const filteredAlerts = alerts.filter((alert) => {
     if (activeFilter === 'CRITICAL') return alert.errorCode >= 500;
     if (activeFilter === 'RATE_LIMIT') return alert.errorCode === 429;
-    if (activeFilter === 'MUTED') return alert.duplicateCount > 0;
+    if (activeFilter === 'SUPPRESSED') return alert.duplicateCount > 0;
     return true;
   });
 
   const countCritical = alerts.filter((a) => a.errorCode >= 500).length;
   const countRateLimit = alerts.filter((a) => a.errorCode === 429).length;
-  const countMuted = alerts.filter((a) => a.duplicateCount > 0).length;
+  const countSuppressed = alerts.filter((a) => a.duplicateCount > 0).length;
 
   return (
     <div className="h-full flex flex-col glass-panel rounded-2xl p-6 border border-[#232324] shadow-sm relative space-y-5">
@@ -77,7 +78,7 @@ export function CooldownMatrixGrid({
           <span className="text-zinc-700">|</span>
           <div className="flex items-center gap-1.5 text-zinc-300">
             <Activity className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Muted Traces: <strong className="text-emerald-400">×{totalMutedTraces}</strong></span>
+            <span>Suppressed Traces: <strong className="text-emerald-400">×{totalMutedTraces}</strong></span>
           </div>
         </div>
       </div>
@@ -125,14 +126,14 @@ export function CooldownMatrixGrid({
           </button>
 
           <button
-            onClick={() => setActiveFilter('MUTED')}
+            onClick={() => setActiveFilter('SUPPRESSED')}
             className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
-              activeFilter === 'MUTED'
-                ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-800'
-                : 'bg-[#171717] text-zinc-400 border border-[#232324] hover:text-emerald-400'
+              activeFilter === 'SUPPRESSED'
+                ? 'bg-white/10 text-zinc-100 border border-zinc-600'
+                : 'bg-[#171717] text-zinc-400 border border-[#232324] hover:text-zinc-200'
             }`}
           >
-            MUTED ({countMuted})
+            SUPPRESSED ({countSuppressed})
           </button>
         </div>
 
@@ -162,8 +163,11 @@ export function CooldownMatrixGrid({
               <div>SERVICE</div>
               <div>ERROR CODE</div>
               <div>INCIDENT PATTERN</div>
-              <div>MATCH SCORE</div>
-              <div>MUTED</div>
+              <div className="flex items-center gap-1">
+                MATCH SCORE
+                <InfoIconTooltip label="Similarity between this incident and its previously seen sibling, measured by Levenshtein edit distance. Higher = more likely a repeat." />
+              </div>
+              <div>SUPPRESSED</div>
               <div>COOLDOWN</div>
               <div className="text-right">ACTIONS</div>
             </div>
@@ -206,7 +210,7 @@ export function CooldownMatrixGrid({
                           }`}
                         />
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                             isCritical
                               ? 'bg-rose-500/10 text-rose-400 border border-rose-900/50'
                               : isRateLimit
@@ -243,12 +247,12 @@ export function CooldownMatrixGrid({
                         );
                       })()}
 
-                      {/* Muted Occurrence Count */}
+                      {/* Suppressed Occurrence Count */}
                       <div className="flex items-center gap-1">
-                        <span className="text-amber-400 font-bold">
+                        <span className="text-[#64748B] font-bold">
                           ×{alert.duplicateCount}
                         </span>
-                        <span className="text-[10px] text-zinc-500">muted</span>
+                        <span className="text-[10px] text-zinc-500">suppressed</span>
                       </div>
 
                       {/* Understated Cooldown Countdown */}
@@ -328,7 +332,10 @@ export function CooldownMatrixGrid({
                               Levenshtein Similarity
                             </span>
                             <div className="flex items-center justify-between text-zinc-200 pt-0.5">
-                              <span>Match Score:</span>
+                              <span className="flex items-center gap-1">
+                                Match Score:
+                                <InfoIconTooltip label="Similarity to the previously seen incident, calculated with Levenshtein edit distance. Higher = closer match = more likely a duplicate." />
+                              </span>
                               <strong className="text-amber-400">
                                 {(() => {
                                   const score = alert.similarityScore;
@@ -352,7 +359,7 @@ export function CooldownMatrixGrid({
                               Attenuated Telemetry Volume
                             </span>
                             <div className="flex items-center justify-between text-zinc-200 pt-0.5">
-                              <span>Duplicate Logs Muted:</span>
+                              <span>Duplicate Logs Suppressed:</span>
                               <strong className="text-emerald-400">×{alert.duplicateCount}</strong>
                             </div>
                             <div className="flex items-center justify-between text-zinc-400 text-[10px]">

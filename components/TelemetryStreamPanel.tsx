@@ -59,12 +59,12 @@ export function TelemetryStreamPanel({
 
   const getErrorCodeBadge = (code: number) => {
     if (code >= 500) {
-      return 'bg-red-500/20 text-red-400 border border-red-500/30 font-semibold';
+      return 'bg-red-500/20 text-red-400 border border-red-500/30 font-bold';
     }
     if (code === 429) {
-      return 'bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold';
+      return 'bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold';
     }
-    return 'bg-[#84CC16]/20 text-[#84CC16] border border-[#84CC16]/30 font-semibold';
+    return 'bg-[#84CC16]/20 text-[#84CC16] border border-[#84CC16]/30 font-bold';
   };
 
   const visibleLogs = filteredLogs.slice(-40);
@@ -173,14 +173,14 @@ export function TelemetryStreamPanel({
                   <span className="text-[11px] text-zinc-400 shrink-0 font-mono">{timeStr}</span>
 
                   <span
-                    className={`text-[11px] px-2 py-0.5 rounded font-mono shrink-0 ${getErrorCodeBadge(
+                    className={`text-[10px] px-2 py-0.5 rounded font-mono shrink-0 ${getErrorCodeBadge(
                       log.errorCode
                     )}`}
                   >
                     {log.errorCode}
                   </span>
 
-                  <span className="text-[11px] px-2 py-0.5 rounded bg-black/40 text-zinc-300 border border-white/10 font-mono shrink-0">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-black/40 text-zinc-300 border border-white/10 font-bold font-mono shrink-0">
                     [{log.serviceName}]
                   </span>
 
@@ -189,13 +189,13 @@ export function TelemetryStreamPanel({
 
                 <div className="flex items-center gap-2 shrink-0">
                   {isDispatched ? (
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#84CC16]/20 text-[#84CC16] border border-[#84CC16]/40 font-bold flex items-center gap-1">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-[#84CC16]/20 text-[#84CC16] border border-[#84CC16]/40 font-bold flex items-center gap-1">
                       <span className="material-symbols-outlined text-[12px]">verified</span>
                       DISPATCHED
                     </span>
                   ) : (
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-zinc-800/80 text-zinc-400 border border-white/10 font-medium">
-                      MUTED
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-[#64748B] border border-white/10 font-bold">
+                      SUPPRESSED (duplicate)
                     </span>
                   )}
                   <span className="material-symbols-outlined text-[16px] text-zinc-500 group-hover:text-white transition-colors">
@@ -214,7 +214,17 @@ export function TelemetryStreamPanel({
           <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-500' : 'bg-[#84CC16]'}`} />
           <span>{isPaused ? 'BUFFER PAUSED' : 'BUFFER LIVE'}</span>
         </div>
-        <span>CLICK ANY LOG TO INSPECT INCIDENT DETAILS</span>
+        <div className="hidden md:flex items-center gap-3 text-[#64748B]">
+          <span className="flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]" />
+            SUPPRESSED = duplicate of an active incident
+          </span>
+          <span className="flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#84CC16]" />
+            DISPATCHED = unique incident sent to team
+          </span>
+        </div>
+        <span className="hidden lg:inline">CLICK ANY LOG TO INSPECT INCIDENT DETAILS</span>
       </div>
     </div>
   );

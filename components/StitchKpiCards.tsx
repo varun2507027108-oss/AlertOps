@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { FilterStats } from '@/lib/types';
+import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 
 interface StitchKpiCardsProps {
   stats: FilterStats;
@@ -15,11 +16,11 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
 
   return (
     <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 select-none">
-      {/* KPI Card 1: Raw Telemetry Ingest */}
+      {/* KPI Card 1: Total Alerts Received */}
       <div className="glass-panel rounded-lg p-6 flex flex-col gap-2 hover:bg-white/[0.02] transition-colors duration-200">
         <div className="flex justify-between items-start mb-2">
           <span className="text-[11px] text-[#94A3B8] uppercase tracking-widest font-bold font-mono">
-            RAW TELEMETRY INGEST
+            Total Alerts Received
           </span>
           <span className="material-symbols-outlined text-[#94A3B8] text-[20px]">group</span>
         </div>
@@ -27,7 +28,10 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
           {stats.totalLogsReceived.toLocaleString()}
         </div>
         <div className="text-[12px] font-mono text-[#64748B] flex items-center justify-between mt-2">
-          <span>total logs ingested</span>
+          <span className="flex items-center gap-1.5">
+            raw signals from all services
+            <InfoIconTooltip label="Every log line received across all monitored services, including duplicates and noise, before the filter engine runs." />
+          </span>
           <span className="text-[#94A3B8] flex items-center bg-white/5 px-2 py-0.5 rounded font-medium text-[11px]">
             <span className="material-symbols-outlined text-[13px] mr-0.5 text-[#94A3B8]">arrow_upward</span>
             {stats.currentLogRate} logs/s
@@ -46,11 +50,11 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
         </div>
       </div>
 
-      {/* KPI Card 2: Noise Muted / Suppressed */}
+      {/* KPI Card 2: Duplicates Filtered Out */}
       <div className="glass-panel rounded-lg p-6 flex flex-col gap-2 hover:bg-white/[0.02] transition-colors duration-200">
         <div className="flex justify-between items-start mb-2">
           <span className="text-[11px] text-[#94A3B8] uppercase tracking-widest font-bold font-mono">
-            ATTENUATED NOISE
+            Duplicates Filtered Out
           </span>
           <span className="material-symbols-outlined text-[#E07A5F] text-[20px]">web_traffic</span>
         </div>
@@ -62,8 +66,9 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
             {suppressionRate.toFixed(1)}% noise muted
           </div>
         </div>
-        <div className="text-[12px] font-mono text-[#64748B] mt-2">
+        <div className="text-[12px] font-mono text-[#64748B] mt-2 flex items-center gap-1.5">
           redundant error traces muted
+          <InfoIconTooltip label="These are repeat alerts for the same underlying issue, automatically suppressed so your team isn't spammed." />
         </div>
 
         {/* Live Copper sparkline */}
@@ -78,11 +83,11 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
         </div>
       </div>
 
-      {/* KPI Card 3: Actionable Alerts Dispatched */}
+      {/* KPI Card 3: Alerts Sent to Team */}
       <div className="glass-panel rounded-lg p-6 flex flex-col gap-2 hover:bg-white/[0.02] transition-colors duration-200">
         <div className="flex justify-between items-start mb-2">
           <span className="text-[11px] text-[#94A3B8] uppercase tracking-widest font-bold font-mono">
-            DISPATCHED ALERTS
+            Alerts Sent to Team
           </span>
           <span className="material-symbols-outlined text-[#94A3B8] text-[20px]">timer</span>
         </div>
@@ -90,7 +95,10 @@ export function StitchKpiCards({ stats, suppressionWindowMs = 60000 }: StitchKpi
           {stats.totalAlertsForwarded.toLocaleString()}
         </div>
         <div className="text-[12px] font-mono text-[#64748B] flex items-center justify-between mt-2">
-          <span>unique alerts forwarded</span>
+          <span className="flex items-center gap-1.5">
+            unique alerts forwarded
+            <InfoIconTooltip label="Real, deduplicated incidents forwarded to on-call via webhook." />
+          </span>
           <span className="text-[#E07A5F] flex items-center bg-[#E07A5F]/10 px-2 py-0.5 rounded font-medium text-[11px]">
             <span className="material-symbols-outlined text-[13px] mr-0.5">arrow_upward</span>
             {stats.currentAlertRate} alerts/s

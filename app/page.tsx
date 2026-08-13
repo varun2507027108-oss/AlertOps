@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { SidebarNavigation, NavTab } from '@/components/SidebarNavigation';
 import { HeaderHUD } from '@/components/HeaderHUD';
 import { GlobalTelemetryNetwork } from '@/components/GlobalTelemetryNetwork';
+import { CriticalNowPanel } from '@/components/CriticalNowPanel';
 import { StitchKpiCards } from '@/components/StitchKpiCards';
 import { LiveChart } from '@/components/LiveChart';
 import { ServiceBreakdownTable } from '@/components/ServiceBreakdownTable';
@@ -135,6 +136,12 @@ export default function Home() {
             <div className="space-y-6">
               {/* Global Telemetry Network 3D Operational Globe Centerpiece */}
               <GlobalTelemetryNetwork isOutageActive={isPaused} />
+
+              {/* Critical Now: top severity incidents */}
+              <CriticalNowPanel
+                alerts={recentAlerts}
+                onSelectAlert={(alert) => setSelectedInspectItem(alert)}
+              />
 
               {/* High Impact KPI Cards */}
               <StitchKpiCards

@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sliders, Sparkles, CheckCircle, XCircle } from 'lucide-react';
+import { Sliders, Sparkles, CheckCircle, XCircle, FlaskConical } from 'lucide-react';
 import { calculateLevenshteinDistance, calculateSimilarityScore } from '@/lib/levenshtein';
 import { cyberAudio } from '@/lib/audio';
+import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 
 export function LevenshteinSandbox() {
   const [str1, setStr1] = useState('Bad Gateway: Upstream order-processing node non-responsive');
@@ -44,6 +45,24 @@ export function LevenshteinSandbox() {
 
   return (
     <div className="h-full flex flex-col glass-panel rounded-2xl p-6 overflow-y-auto border border-[#232324] shadow-sm relative space-y-6">
+      {/* Sandbox / Live-Impact Banner */}
+      <div className="flex items-start gap-3 rounded-xl border border-amber-900/40 bg-amber-950/30 p-4">
+        <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+          <FlaskConical className="w-4 h-4 text-amber-400" />
+        </div>
+        <div>
+          <p className="text-xs font-bold text-amber-300 tracking-tight font-mono uppercase">
+            Similarity Sandbox — Live-Impact Testing
+          </p>
+          <p className="text-[11px] text-amber-100/70 mt-1 leading-relaxed">
+            Changes here are simulated only and do not affect the live telemetry
+            stream. Use this sandbox to preview how the attenuation engine would
+            treat a real incoming log: a match below the threshold is suppressed
+            as a duplicate; above it, the alert is dispatched to your team.
+          </p>
+        </div>
+      </div>
+
       {/* View Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#232324] pb-4">
         <div className="flex items-center gap-3">
@@ -134,7 +153,10 @@ export function LevenshteinSandbox() {
               <div className="text-3xl font-extrabold font-mono text-zinc-100 tabular-nums">
                 {distance}
               </div>
-              <div className="text-[11px] text-zinc-500 font-mono">Edit Distance Operations</div>
+              <div className="text-[11px] text-zinc-500 font-mono flex items-center justify-center gap-1.5">
+                Edit Distance Operations
+                <InfoIconTooltip label="The minimum number of single-character edits (insert, delete, substitute) needed to turn String A into String B. Lower = more similar." />
+              </div>
             </div>
 
             {/* Similarity Percentage */}
@@ -142,7 +164,10 @@ export function LevenshteinSandbox() {
               <div className="text-2xl font-bold font-mono text-amber-500 tabular-nums">
                 {similarity.toFixed(1)}%
               </div>
-              <div className="text-[11px] text-zinc-500 font-mono">String Similarity Index</div>
+              <div className="text-[11px] text-zinc-500 font-mono flex items-center justify-center gap-1.5">
+                String Similarity Index
+                <InfoIconTooltip label="Percentage of characters that are the same between both strings. 100% = identical; 0% = completely different." />
+              </div>
             </div>
           </div>
 

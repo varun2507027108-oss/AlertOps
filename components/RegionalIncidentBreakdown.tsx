@@ -4,21 +4,59 @@ import React, { useState } from 'react';
 import { TELEMETRY_REGIONS } from '@/lib/telemetryData';
 import { TelemetryRegion } from '@/lib/types';
 import { cyberAudio } from '@/lib/audio';
+import { InfoIconTooltip } from '@/components/InfoIconTooltip';
+import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 
 interface RegionalIncidentBreakdownProps {
   onSelectRegion?: (region: TelemetryRegion) => void;
+}
+
+type SortKey = 'name' | 'issues' | 'critical' | 'noise';
+type SortDir = 'asc' | 'desc';
+
+function SortIndicator({ column, sortKey, sortDir }: { column: SortKey; sortKey: SortKey | null; sortDir: SortDir }) {
+  if (sortKey !== column) {
+    return <ArrowUpDown className="w-3 h-3 inline-block ml-1 opacity-40 align-[-1px]" />;
+  }
+  return sortDir === 'asc' ? (
+    <ArrowUp className="w-3 h-3 inline-block ml-1 text-[#84CC16] align-[-1px]" />
+  ) : (
+    <ArrowDown className="w-3 h-3 inline-block ml-1 text-[#84CC16] align-[-1px]" />
+  );
 }
 
 export function RegionalIncidentBreakdown({
   onSelectRegion,
 }: RegionalIncidentBreakdownProps) {
   const [selectedId, setSelectedId] = useState<string>(TELEMETRY_REGIONS[0].id);
+  const [sortKey, setSortKey] = useState<SortKey | null>(null);
+  const [sortDir, setSortDir] = useState<SortDir>('desc');
 
   const handleRowClick = (region: TelemetryRegion) => {
     cyberAudio.playClick();
     setSelectedId(region.id);
     if (onSelectRegion) onSelectRegion(region);
   };
+
+  const toggleSort = (key: SortKey) => {
+    cyberAudio.playClick();
+    if (sortKey === key) {
+      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDir(key === 'name' ? 'asc' : 'desc');
+    }
+  };
+
+  const sortedRegions = [...TELEMETRY_REGIONS].sort((a, b) => {
+    if (!sortKey) return 0;
+    let cmp = 0;
+    if (sortKey === 'name') cmp = a.name.localeCompare(b.name);
+    if (sortKey === 'issues') cmp = a.issues - b.issues;
+    if (sortKey === 'critical') cmp = a.critical - b.critical;
+    if (sortKey === 'noise') cmp = a.noiseSuppressed - b.noiseSuppressed;
+    return sortDir === 'asc' ? cmp : -cmp;
+  });
 
   return (
     <div className="glass-panel rounded-lg border border-white/10 bg-[#0B0F0C]/90 backdrop-blur-md overflow-hidden select-none font-sans mb-6 h-full flex flex-col justify-between">
@@ -44,15 +82,35 @@ export function RegionalIncidentBreakdown({
         <table className="w-full text-left font-mono text-xs border-collapse">
           <thead>
             <tr className="border-b border-white/10 text-[11px] text-zinc-400 bg-black/40">
-              <th className="py-2.5 px-4 font-bold uppercase">Region</th>
-              <th className="py-2.5 px-3 font-bold uppercase text-right">Issues</th>
-              <th className="py-2.5 px-3 font-bold uppercase text-right">Critical</th>
-              <th className="py-2.5 px-3 font-bold uppercase text-right">Noise</th>
-              <th className="py-2.5 px-4 font-bold uppercase">Top Service</th>
+              <th className="py-2.5 px-4 font-bold uppercase text-left">
+                <button onClick={() => toggleSort('name')} className="flex items-center gap-1 hover:text-white transition-colors">
+                  Region <SortIndicator column="name" sortKey={sortKey} sortDir={sortDir} />
+                </button>
+              </th>
+              <th className="py-2.5 px-3 font-bold uppercase text-right">
+                <button onClick={() => toggleSort('issues')} className="inline-flex items-center justify-end gap-1 hover:text-white transition-colors">
+                  Issues <SortIndicator column="issues" sortKey={sortKey} sortDir={sortDir} />
+                </button>
+              </th>
+              <th className="py-2.5 px-3 font-bold uppercase text-right">
+                <button onClick={() => toggleSort('critical')} className="inline-flex items-center justify-end gap-1 hover:text-white transition-colors">
+                  Critical <SortIndicator column="critical" sortKey={sortKey} sortDir={sortDir} />
+                </button>
+              </th>
+              <th className="py-2.5 px-3 font-bold uppercase text-right">
+                <button onClick={() => toggleSort('noise')} className="inline-flex items-center justify-end gap-1 hover:text-white transition-colors">
+                  <span className="flex items-center gap-1">
+                    Noise
+                    <SortIndicator column="noise" sortKey={sortKey} sortDir={sortDir} />
+                  </span>
+                </button>
+                <InfoIconTooltip label="Percentage of duplicate error traces filtered out as noise in this region before alerting." className="ml-1 align-[-2px]" />
+              </th>
+              <th className="py-2.5 px-4 font-bold uppercase text-left">Top Service</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
-            {TELEMETRY_REGIONS.map((region) => {
+            {sortedRegions.map((region) => {
               const isSelected = selectedId === region.id;
               const statusColor =
                 region.status === 'critical'

@@ -22,15 +22,15 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
   ];
 
   return (
-    <div className="h-full flex flex-col glass-panel rounded-2xl p-6 overflow-y-auto border border-[#e7e2d7] shadow-sm relative space-y-6">
+    <div className="h-full flex flex-col glass-panel rounded-2xl p-6 overflow-y-auto border border-[#232324] shadow-sm relative space-y-6">
       {/* Header */}
-      <div className="flex items-center gap-3 border-b border-[#e7e2d7] pb-4">
-        <div className="w-9 h-9 rounded-xl bg-stone-900 flex items-center justify-center text-amber-50">
+      <div className="flex items-center gap-3 border-b border-[#232324] pb-4">
+        <div className="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-900 flex items-center justify-center text-amber-400">
           <BarChart3 className="w-4 h-4" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-stone-900 tracking-tight">Fatigue Reduction Metrics &amp; Analytics</h2>
-          <p className="text-xs text-stone-500 mt-0.5">
+          <h2 className="text-base font-bold text-zinc-100 tracking-tight">Fatigue Reduction Metrics &amp; Analytics</h2>
+          <p className="text-xs text-zinc-500 mt-0.5">
             Real-time noise attenuation performance &amp; dispatch efficiency statistics
           </p>
         </div>
@@ -39,54 +39,54 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
       {/* Top 3 Stat Highlights */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Attenuation Ratio */}
-        <div className="p-5 rounded-xl bg-amber-100/70 border border-amber-200/80 space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono text-stone-600">
-            <span className="flex items-center gap-1.5 text-amber-900 font-semibold">
-              <Zap className="w-4 h-4 text-amber-700" />
+        <div className="p-5 rounded-xl bg-[#121212] border border-[#232324] space-y-2">
+          <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+            <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
+              <Zap className="w-4 h-4 text-amber-400" />
               Noise Reduction Efficiency
             </span>
-            <TrendingDown className="w-4 h-4 text-amber-700" />
+            <TrendingDown className="w-4 h-4 text-amber-400" />
           </div>
-          <div className="text-3xl font-extrabold font-mono text-amber-900 tabular-nums">
+          <div className="text-3xl font-extrabold font-mono text-zinc-100 tabular-nums">
             {suppressionRate.toFixed(1)}%
           </div>
-          <p className="text-[11px] text-stone-600">
+          <p className="text-[11px] text-zinc-500">
             Percentage of redundant microservice error storms muted automatically
           </p>
         </div>
 
         {/* Total Ingest Volume */}
-        <div className="p-5 rounded-xl bg-[#fffdfa] border border-[#e7e2d7] space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono text-stone-500">
-            <span className="flex items-center gap-1.5 text-stone-800 font-semibold">
-              <Cpu className="w-4 h-4 text-stone-700" />
+        <div className="p-5 rounded-xl bg-[#121212] border border-[#232324] space-y-2">
+          <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+            <span className="flex items-center gap-1.5 text-zinc-200 font-semibold">
+              <Cpu className="w-4 h-4 text-zinc-400" />
               Total Telemetry Ingest
             </span>
-            <ArrowUpRight className="w-4 h-4 text-stone-700" />
+            <ArrowUpRight className="w-4 h-4 text-zinc-400" />
           </div>
-          <div className="text-3xl font-extrabold font-mono text-stone-900 tabular-nums">
+          <div className="text-3xl font-extrabold font-mono text-zinc-100 tabular-nums">
             {stats.totalLogsReceived}
           </div>
-          <p className="text-[11px] text-stone-500">
+          <p className="text-[11px] text-zinc-500">
             Raw incoming error logs ingested into sliding window
           </p>
         </div>
 
         {/* Actionable Dispatches */}
-        <div className="p-5 rounded-xl bg-stone-900 text-stone-50 border border-stone-800 space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono text-stone-300">
-            <span className="flex items-center gap-1.5 text-stone-50 font-semibold">
-              <ShieldCheck className="w-4 h-4 text-amber-400" />
+        <div className="p-5 rounded-xl bg-[#84CC16]/10 border border-[#84CC16]/30 space-y-2">
+          <div className="flex items-center justify-between text-xs font-mono text-zinc-300">
+            <span className="flex items-center gap-1.5 text-[#84CC16] font-semibold">
+              <ShieldCheck className="w-4 h-4 text-[#84CC16]" />
               Escalated Incident Alerts
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500 text-amber-950 font-mono font-bold">
+            <span className="text-[10px] px-2 py-0.5 rounded bg-[#84CC16]/20 text-[#84CC16] border border-[#84CC16]/40 font-mono font-bold">
               DISPATCHED
             </span>
           </div>
-          <div className="text-3xl font-extrabold font-mono text-stone-50 tabular-nums">
+          <div className="text-3xl font-extrabold font-mono text-zinc-100 tabular-nums">
             {stats.totalAlertsForwarded}
           </div>
-          <p className="text-[11px] text-stone-400">
+          <p className="text-[11px] text-zinc-400">
             Unique incident signatures forwarded to on-call engineer webhooks
           </p>
         </div>
@@ -94,27 +94,27 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
 
       {/* Service Efficiency Table */}
       <div className="space-y-3">
-        <h3 className="text-xs font-mono font-bold text-stone-500 uppercase tracking-wider">
+        <h3 className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider">
           Microservice Telemetry Attenuation Breakdown
         </h3>
 
-        <div className="p-4 rounded-xl bg-[#fffdfa] border border-[#e7e2d7] space-y-2 font-mono text-xs">
-          <div className="grid grid-cols-4 p-2 text-stone-400 font-semibold uppercase text-[10px] border-b border-[#f4f0e8]">
+        <div className="p-4 rounded-xl bg-[#121212] border border-[#232324] space-y-2 font-mono text-xs">
+          <div className="grid grid-cols-4 p-2 text-zinc-500 font-semibold uppercase text-[10px] border-b border-[#232324]">
             <span>Service Name</span>
             <span>Raw Ingest</span>
-            <span>Muted Count</span>
+            <span>Suppressed Count</span>
             <span>Efficiency</span>
           </div>
 
           {mockServiceMetrics.map((svc) => (
             <div
               key={svc.name}
-              className="grid grid-cols-4 p-2.5 rounded-lg bg-[#f8f5ee]/80 border border-[#e7e2d7]/60 hover:bg-[#f4f0e8] text-stone-700 transition-colors items-center"
+              className="grid grid-cols-4 p-2.5 rounded-lg bg-black/30 border border-white/5 hover:bg-black/50 text-zinc-400 transition-colors items-center"
             >
-              <span className="font-semibold text-stone-900">[{svc.name}]</span>
+              <span className="font-semibold text-zinc-200">[{svc.name}]</span>
               <span>{svc.total}</span>
-              <span className="text-amber-800 font-semibold">×{svc.muted}</span>
-              <span className="text-emerald-800 font-bold">{svc.rate}</span>
+              <span className="font-semibold text-amber-400">×{svc.muted}</span>
+              <span className="text-emerald-400 font-bold">{svc.rate}</span>
             </div>
           ))}
         </div>
