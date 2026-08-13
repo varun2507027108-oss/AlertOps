@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: alertops
+    runtime: node
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        value: https://alertops.onrender.com
+      - key: GEMINI_API_KEY
+        sync: false
