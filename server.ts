@@ -8,7 +8,7 @@ import { sendDiscordWebhook } from './lib/discord-webhook';
 import { LogEntry } from './lib/types';
 
 const dev = process.env.NODE_ENV !== 'production';
-const port = 3000;
+const port = Number(process.env.PORT) || 3000;
 
 const nextApp = next({ dev, hostname: '0.0.0.0', port });
 const handle = nextApp.getRequestHandler();
