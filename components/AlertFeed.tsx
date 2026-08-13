@@ -24,6 +24,7 @@ import {
   Code
 } from 'lucide-react';
 import { CriticalAlert } from '@/lib/types';
+import { CustomDropdown } from '@/components/CustomDropdown';
 
 interface AlertFeedProps {
   alerts: CriticalAlert[];
@@ -159,22 +160,15 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
         {/* Filter Bar & Export Actions */}
         <div className="flex items-center flex-wrap gap-2 font-mono text-xs">
           {/* Service Selector */}
-          <select
+          <CustomDropdown
+            options={[
+              { value: 'ALL', label: `All Services (${uniqueServices.length})` },
+              ...uniqueServices.map((svc) => ({ value: svc, label: svc })),
+            ]}
             value={selectedService}
-            onChange={(e) => setSelectedService(e.target.value)}
-            className={`text-[11px] rounded-xl px-3 py-1.5 border font-mono focus:outline-none ${
-              isLight
-                ? 'bg-black/50 border-white/10 text-slate-200'
-                : 'bg-black/50 border-white/10 text-slate-200'
-            }`}
-          >
-            <option value="ALL">All Services ({uniqueServices.length})</option>
-            {uniqueServices.map((svc) => (
-              <option key={svc} value={svc} className="bg-slate-900 text-slate-200">
-                {svc}
-              </option>
-            ))}
-          </select>
+            onChange={setSelectedService}
+            className="w-44"
+          />
 
           {/* Search Input */}
           <div className="relative flex items-center">

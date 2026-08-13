@@ -33,17 +33,17 @@ export function ConfigModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs select-none animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-[#0d0d0d] rounded-2xl p-6 border border-[#232324] shadow-2xl space-y-6 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md select-none animate-in fade-in duration-150 font-sans">
+      <div className="w-full max-w-md glass-panel rounded-2xl p-6 border border-white/10 shadow-2xl space-y-6 relative overflow-hidden text-slate-100">
         {/* Top Header */}
-        <div className="flex items-center justify-between border-b border-[#232324] pb-4">
+        <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#2f2f2f] flex items-center justify-center text-amber-50">
+            <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
               <Settings className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-zinc-100 tracking-tight">Engine Configuration</h3>
-              <p className="text-xs text-zinc-500">AlertOps Attenuation Rules &amp; Timing</p>
+              <h3 className="text-sm font-bold text-slate-100 tracking-tight">Engine Configuration</h3>
+              <p className="text-xs text-slate-400 font-sans">AlertOps Attenuation Rules &amp; Timing</p>
             </div>
           </div>
 
@@ -52,7 +52,7 @@ export function ConfigModal({
               cyberAudio.playClick();
               onClose();
             }}
-            className="p-1.5 rounded-lg border border-[#2f2f2f] bg-[#212121] hover:bg-[#2f2f2f] text-zinc-400 hover:text-zinc-100 transition-colors tactile-btn"
+            className="p-1.5 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/5 text-slate-400 hover:text-slate-100 transition-colors tactile-btn"
           >
             <X className="w-4 h-4" />
           </button>
@@ -60,8 +60,8 @@ export function ConfigModal({
 
         {/* Sliding Window Setting */}
         <div className="space-y-3">
-          <label className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-zinc-400" />
+          <label className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-amber-400" />
             Cooldown Sliding Window Duration
           </label>
           <div className="flex items-center gap-3">
@@ -72,51 +72,51 @@ export function ConfigModal({
               step={5}
               value={windowSec}
               onChange={(e) => setWindowSec(Number(e.target.value))}
-              className="flex-1 h-2 bg-[#2f2f2f] rounded-lg appearance-none cursor-pointer accent-amber-500"
+              className="flex-1 h-2 bg-black/50 rounded-lg appearance-none cursor-pointer accent-amber-500 border border-white/10"
             />
-            <span className="text-sm font-bold font-mono text-zinc-100 w-16 text-right tabular-nums">
+            <span className="text-xs font-bold font-mono text-amber-400 w-16 text-right tabular-nums bg-black/40 px-2 py-1 rounded border border-white/10">
               {windowSec}s
             </span>
           </div>
-          <p className="text-[11px] text-zinc-500 font-mono">
+          <p className="text-[11px] text-slate-400 font-mono">
             Duplicate microservice alerts within this window will be attenuated automatically.
           </p>
         </div>
 
         {/* Webhook Configuration Placeholder */}
-        <div className="space-y-2 pt-2 border-t border-[#232324]">
-          <label className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
-            <Globe className="w-3.5 h-3.5 text-zinc-400" />
+        <div className="space-y-2 pt-2 border-t border-white/10">
+          <label className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+            <Globe className="w-3.5 h-3.5 text-blue-400" />
             PagerDuty / Slack Webhook Endpoint
           </label>
           <input
             type="text"
             readOnly
             value="https://hooks.slack.com/services/T00/B00/AlertOpsProduction"
-            className="w-full p-3 rounded-xl bg-[#171717] border border-[#232324] font-mono text-xs text-zinc-500 cursor-not-allowed"
+            className="w-full p-2.5 rounded-xl bg-black/40 border border-white/10 font-mono text-xs text-slate-400 cursor-not-allowed"
           />
         </div>
 
         {/* Save Button */}
-        <div className="pt-4 border-t border-[#232324] flex items-center justify-end gap-3">
+        <div className="pt-4 border-t border-white/10 flex items-center justify-end gap-2.5">
           <button
             onClick={() => {
               cyberAudio.playClick();
               onClose();
             }}
-            className="px-4 py-2 rounded-xl border border-[#2f2f2f] bg-[#212121] text-zinc-300 hover:text-zinc-100 hover:bg-[#2f2f2f] text-xs font-semibold transition-colors tactile-btn"
+            className="px-4 py-2 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 text-xs font-semibold transition-colors tactile-btn"
           >
             Cancel
           </button>
 
           <button
             onClick={handleSave}
-            className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#2f2f2f] hover:bg-zinc-800 text-white border border-[#3f3f46] font-semibold text-xs transition-all tactile-btn shadow-sm"
+            className="flex items-center gap-2 px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border border-amber-400/40 font-mono font-bold text-xs transition-all tactile-btn shadow-[0_0_12px_rgba(245,158,11,0.3)]"
           >
             {saved ? (
               <>
-                <Check className="w-4 h-4 text-amber-400" />
-                <span>Saved!</span>
+                <Check className="w-4 h-4 text-white" />
+                <span>Applied!</span>
               </>
             ) : (
               <>
@@ -130,3 +130,4 @@ export function ConfigModal({
     </div>
   );
 }
+

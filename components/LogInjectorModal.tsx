@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Terminal, X, Send } from 'lucide-react';
+import { CustomDropdown, DropdownOption } from '@/components/CustomDropdown';
 
 interface LogInjectorModalProps {
   isOpen: boolean;
@@ -9,6 +10,15 @@ interface LogInjectorModalProps {
   onClose: () => void;
   onInject: (log: { serviceName: string; errorCode: number; message: string }) => void;
 }
+
+const SERVICE_OPTIONS: DropdownOption[] = [
+  { value: 'auth-service', label: 'auth-service', badge: 'AUTH' },
+  { value: 'payment-api', label: 'payment-api', badge: 'PAY' },
+  { value: 'db-cluster-primary', label: 'db-cluster-primary', badge: 'DB' },
+  { value: 'notification-worker', label: 'notification-worker', badge: 'QUEUE' },
+  { value: 'user-ingress', label: 'user-ingress', badge: 'HTTP' },
+  { value: 'redis-cache-fleet', label: 'redis-cache-fleet', badge: 'CACHE' },
+];
 
 export function LogInjectorModal({ isOpen, theme = 'dark', onClose, onInject }: LogInjectorModalProps) {
   const [serviceName, setServiceName] = useState('auth-service');
@@ -38,9 +48,7 @@ export function LogInjectorModal({ isOpen, theme = 'dark', onClose, onInject }: 
     ? 'bg-slate-950/50 border-white/10'
     : 'bg-black/40 border-white/10';
 
-  const inputStyle = isLight
-    ? 'bg-black/50 text-slate-100 border-white/10 focus:border-blue-500/50'
-    : 'bg-black/50 text-slate-100 border-white/10 focus:border-blue-500/50';
+  const inputStyle = 'bg-black/50 text-slate-100 border-white/10 focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30';
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 font-sans animate-in fade-in duration-150">
@@ -66,23 +74,20 @@ export function LogInjectorModal({ isOpen, theme = 'dark', onClose, onInject }: 
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4 text-xs font-mono">
           <div>
-            <label className="block font-bold mb-1.5 font-sans text-slate-300">Target Microservice</label>
-            <select
+            <label className="block font-bold mb-1.5 font-sans text-slate-300 text-[11px] uppercase tracking-wider">
+              Target Microservice
+            </label>
+            <CustomDropdown
+              options={SERVICE_OPTIONS}
               value={serviceName}
-              onChange={(e) => setServiceName(e.target.value)}
-              className={`w-full rounded-xl p-2.5 font-mono text-xs focus:outline-none border ${inputStyle}`}
-            >
-              <option value="auth-service">auth-service</option>
-              <option value="payment-api">payment-api</option>
-              <option value="db-cluster-primary">db-cluster-primary</option>
-              <option value="notification-worker">notification-worker</option>
-              <option value="user-ingress">user-ingress</option>
-              <option value="redis-cache-fleet">redis-cache-fleet</option>
-            </select>
+              onChange={setServiceName}
+            />
           </div>
 
           <div>
-            <label className="block font-bold mb-1.5 font-sans text-slate-300">HTTP Error Code</label>
+            <label className="block font-bold mb-1.5 font-sans text-slate-300 text-[11px] uppercase tracking-wider">
+              HTTP Error Code
+            </label>
             <input
               type="number"
               value={errorCode}
@@ -92,7 +97,9 @@ export function LogInjectorModal({ isOpen, theme = 'dark', onClose, onInject }: 
           </div>
 
           <div>
-            <label className="block font-bold mb-1.5 font-sans text-slate-300">Log Error Payload</label>
+            <label className="block font-bold mb-1.5 font-sans text-slate-300 text-[11px] uppercase tracking-wider">
+              Log Error Payload
+            </label>
             <textarea
               rows={3}
               value={message}
@@ -102,20 +109,20 @@ export function LogInjectorModal({ isOpen, theme = 'dark', onClose, onInject }: 
             />
           </div>
 
-          <div className="pt-3 border-t border-white/10 flex items-center justify-end gap-2 font-sans">
+          <div className="pt-3 border-t border-white/10 flex items-center justify-end gap-2.5 font-sans">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 text-xs font-semibold transition-colors tactile-btn"
+              className="px-4 py-2 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 text-xs font-semibold transition-colors tactile-btn"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-blue-600/90 hover:bg-blue-500 text-white border border-blue-400/40 shadow-sm transition-colors flex items-center gap-1.5 tactile-btn"
+              className="px-4.5 py-2 rounded-xl text-xs font-mono font-bold bg-blue-600 hover:bg-blue-500 text-white border border-blue-400/40 shadow-[0_0_12px_rgba(59,130,246,0.3)] transition-all flex items-center gap-2 tactile-btn"
             >
               <Send className="w-3.5 h-3.5" />
-              Inject Log Payload
+              <span>Inject Log Payload</span>
             </button>
           </div>
         </form>
@@ -123,3 +130,4 @@ export function LogInjectorModal({ isOpen, theme = 'dark', onClose, onInject }: 
     </div>
   );
 }
+

@@ -40,6 +40,7 @@ export interface ChartPoint {
   rawLogs: number;
   forwardedAlerts: number;
   suppressedLogs: number;
+  expectedBaseline?: number;
 }
 
 export interface FilterConfig {
@@ -58,3 +59,21 @@ export interface ServiceStat {
   forwarded: number;
   reductionPercentage: number;
 }
+
+export interface TelemetryRegion {
+  id: string;
+  name: string;
+  country: string;
+  lat: number;
+  lng: number;
+  status: 'normal' | 'elevated' | 'critical';
+  issues: number;
+  critical: number;
+  noiseSuppressed: number;
+  topService: string;
+  services: {
+    name: string;
+    percentage: number;
+  }[];
+}
+

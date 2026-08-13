@@ -1,24 +1,25 @@
 # AlertOps — Intelligent Alert Fatigue Reducer
 
-> **Real-time telemetry stream filtering, fuzzy string matching (Levenshtein distance), and intelligent alert suppression engine built for high-velocity DevOps & SRE environments.**
+> **Real-time telemetry stream filtering, fuzzy string matching (Levenshtein distance), 3D geographic incident intelligence, and an automated microservice cooldown matrix engine built for high-velocity DevOps & SRE environments.**
 
 ---
 
 ## ⚡ Overview
 
-In modern cloud infrastructure, microservices often produce **thousands of redundant 500/400 error logs** during incidents, flooding on-call engineers on PagerDuty, Slack, and Discord. 
+In modern cloud infrastructure, microservices often produce **thousands of redundant 500/400 error logs** during incidents, flooding on-call engineers on PagerDuty, Slack, and Discord with notification storms.
 
-**AlertOps** acts as an intelligent middleware filter that sits between raw telemetry logs and notification dispatchers. Using **sliding window deduplication**, **Levenshtein distance string comparison**, and **service cooldown matrices**, AlertOps attenuates up to 90%+ of log noise while guaranteeing critical primary signals are forwarded immediately.
+**AlertOps** acts as an intelligent middleware filter that sits between raw telemetry streams and notification dispatchers. Using **sliding window deduplication**, **Levenshtein distance string comparison**, and **service cooldown matrices**, AlertOps attenuates up to 90%+ of log noise while guaranteeing critical primary signals are forwarded immediately.
 
 ---
 
 ## ✨ Key Features
 
-- 🛰️ **Real-Time Telemetry Stream**: Live WebSocket ingest buffer processing raw microservice error logs with interactive controls.
-- 🧮 **Levenshtein Fuzzy Matching**: Automatically groups similar stack traces and message variations (e.g. `Database connection timeout [retry 1]` vs `[retry 2]`) to prevent spam.
-- ⏱️ **Configurable Cooldown Matrix**: Per-service suppression windows and threshold controls to prevent alert cascading.
+- 🛰️ **3D Global Incident Command Center**: Geographic incident intelligence visualizing regional error spikes across global datacenters (Mumbai, US-East, Frankfurt, Singapore, Tokyo) using Three.js & WebGL.
+- 🧮 **Levenshtein Fuzzy Matching Engine**: Automatically groups similar stack traces and message variations (e.g., `Database connection timeout [retry 1]` vs `[retry 2]`) using edit distance thresholds.
+- 📊 **Dense Microservice Cooldown Matrix**: High-density SRE incident table with real-time tabular timers, triage category filters (`ALL`, `CRITICAL 500+`, `RATE LIMIT 429`, `MUTED`), and single-row inline pattern trace inspection.
+- ⏱️ **Sliding Suppression Windows**: Per-service suppression windows and threshold controls to prevent alert cascading.
 - 🚨 **Actionable Signal Feed**: Dedicated dispatched alert feed with one-click silencers, string payload diff inspectors, and export capabilities (JSON & CSV).
-- 💬 **Discord Webhook Visualizer**: Live integration and interactive preview modal for outgoing webhook payloads.
+- 💬 **Discord Webhook Integration**: Live integration and interactive preview modal for outgoing webhook payloads.
 - 🧪 **Interactive Levenshtein Sandbox**: Built-in playground to test string similarity calculations and distance thresholds in real time.
 - 🔊 **Tactile Cyber Audio Feedback**: Web Audio API sound effects for stream events, burst triggers, and user interactions.
 
@@ -39,6 +40,7 @@ In modern cloud infrastructure, microservices often produce **thousands of redun
        ▼               ▼
 [ Muted Noise ]   [ Dispatched Alert Signal ]
 (Logs Terminal)   ├── Actionable Alert Feed
+                  ├── Global 3D Command Center
                   └── Discord / Webhooks
 ```
 
@@ -131,7 +133,8 @@ Returns current engine status, uptime, and noise attenuation stats.
 ## 🛠️ Tech Stack
 
 - **Framework**: [Next.js 15](https://nextjs.org/) (App Router) & [React 19](https://react.dev/)
-- **Server Engine**: [Express.js](https://expressjs.com/) with [Socket.IO](https://socket.io/)
+- **Language**: TypeScript
+- **3D Graphics**: [Three.js](https://threejs.org/) & [react-globe.gl](https://github.com/vasturiano/react-globe.gl)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) with Vanilla Glassmorphism design tokens
 - **Icons & Visuals**: [Lucide React](https://lucide.react.dev/) & [Recharts](https://recharts.org/)
 - **Audio**: Web Audio API synthesized cyber feedback
@@ -140,7 +143,7 @@ Returns current engine status, uptime, and noise attenuation stats.
 
 ## 📦 Scripts
 
-- `npm run dev`: Starts the Next.js app with the custom Socket.IO telemetry server.
+- `npm run dev`: Starts the Next.js app with the telemetry server.
 - `npm run build`: Compiles production build.
 - `npm run start`: Runs the production server.
 - `npm run lint`: Runs ESLint check.

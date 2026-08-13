@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { SidebarNavigation, NavTab } from '@/components/SidebarNavigation';
 import { HeaderHUD } from '@/components/HeaderHUD';
-import { PipelineDivider } from '@/components/PipelineDivider';
+import { GlobalTelemetryNetwork } from '@/components/GlobalTelemetryNetwork';
 import { StitchKpiCards } from '@/components/StitchKpiCards';
 import { LiveChart } from '@/components/LiveChart';
 import { ServiceBreakdownTable } from '@/components/ServiceBreakdownTable';
@@ -133,11 +133,8 @@ export default function Home() {
           {/* Workspace Views */}
           {activeTab === 'stream' && (
             <div className="space-y-6">
-              {/* Interactive 4-step Alert Ops Pipeline Explainer */}
-              <PipelineDivider
-                levenshteinThreshold={config.levenshteinThreshold}
-                suppressionWindowSec={Math.round(config.suppressionWindowMs / 1000)}
-              />
+              {/* Global Telemetry Network 3D Operational Globe Centerpiece */}
+              <GlobalTelemetryNetwork isOutageActive={isPaused} />
 
               {/* High Impact KPI Cards */}
               <StitchKpiCards
@@ -145,11 +142,11 @@ export default function Home() {
                 suppressionWindowMs={config.suppressionWindowMs}
               />
 
-              <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-                <div className="xl:col-span-2">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-6">
+                <div>
                   <LiveChart data={chartDataHistory} />
                 </div>
-                <div className="xl:col-span-1">
+                <div>
                   <ServiceBreakdownTable services={[]} />
                 </div>
               </div>
