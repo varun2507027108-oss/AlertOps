@@ -144,7 +144,7 @@ export function GlobalTelemetryNetwork({
           controls.autoRotate = true;
         }
       }
-    }, 3000);
+    }, 5000);
   };
 
   const handleSelectRegion = (region: TelemetryRegion | null) => {
@@ -228,6 +228,8 @@ export function GlobalTelemetryNetwork({
         <div
           ref={leftColRef}
           onMouseDown={handleUserInteraction}
+          onMouseEnter={handleUserInteraction}
+          onMouseMove={handleUserInteraction}
           onTouchStart={handleUserInteraction}
           className="lg:col-span-5 relative flex items-center justify-center bg-black/20 border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden"
           style={{ height: 320 }}
@@ -271,10 +273,24 @@ export function GlobalTelemetryNetwork({
               atmosphereColor="#84CC16"
               atmosphereAltitude={0.05}
               polygonsData={countriesData ? countriesData.features : []}
-              polygonCapColor={() => 'rgba(0,0,0,0)'}
+              polygonCapColor={(d: any) =>
+                d === hoveredRegion ? 'rgba(132, 204, 22, 0.15)' : 'rgba(0,0,0,0)'
+              }
               polygonSideColor={() => 'rgba(0,0,0,0)'}
-              polygonStrokeColor={() => '#26332E'}
+              polygonStrokeColor={(d: any) =>
+                d === hoveredRegion ? '#84CC16' : '#26332E'
+              }
               polygonAltitude={0.005}
+              onPolygonHover={(d: any) => {
+                if (d) {
+                  handleUserInteraction();
+                }
+              }}
+              onPolygonClick={(d: any) => {
+                if (d) {
+                  handleUserInteraction();
+                }
+              }}
               pointsData={allNodesData}
               pointLat="lat"
               pointLng="lng"
@@ -285,12 +301,12 @@ export function GlobalTelemetryNetwork({
               }
               pointRadius={(d: any) =>
                 d?.isSecondary
-                  ? 0.18
+                  ? 0.4
                   : d?.status === 'critical'
-                  ? 0.65
+                  ? 1.5
                   : d?.status === 'elevated'
-                  ? 0.5
-                  : 0.4
+                  ? 1.2
+                  : 1.0
               }
               pointAltitude={(d: any) => (d?.isSecondary ? 0.01 : 0.02)}
               onPointClick={(d: any) => {
@@ -299,6 +315,9 @@ export function GlobalTelemetryNetwork({
                 }
               }}
               onPointHover={(d: any) => {
+                if (d) {
+                  handleUserInteraction();
+                }
                 if (d && !d.isSecondary) {
                   setHoveredRegion(d as TelemetryRegion);
                 } else {

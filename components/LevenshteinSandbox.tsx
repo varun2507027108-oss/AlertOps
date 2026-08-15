@@ -58,13 +58,10 @@ export function LevenshteinSandbox() {
         </div>
         <div>
           <p className="text-xs font-bold text-amber-300 tracking-tight font-mono uppercase">
-            Similarity Sandbox — Live-Impact Testing
+            Similarity Tester — Live Demo
           </p>
           <p className="text-[11px] text-amber-100/70 mt-1 leading-relaxed">
-            Changes here are simulated only and do not affect the live telemetry
-            stream. Use this sandbox to preview how the attenuation engine would
-            treat a real incoming log: a match below the threshold is suppressed
-            as a duplicate; above it, the alert is dispatched to your team.
+            Test how system logs are compared here. If two log messages look almost identical (difference is below your limit), the repeated log is muted as spam. If they are different enough, an alert is sent to your team.
           </p>
         </div>
       </div>
@@ -76,9 +73,9 @@ export function LevenshteinSandbox() {
             <SlidersIcon size={16} weight="bold" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-zinc-100 tracking-tight">Interactive Distance Evaluator</h2>
+            <h2 className="text-base font-bold text-zinc-100 tracking-tight">Log Text Similarity Tester</h2>
             <p className="text-xs text-zinc-500 mt-0.5">
-              Testing Fuzzy Levenshtein String Similarity &amp; Attenuation Thresholds
+              Compare two log messages to see if they are duplicate alerts
             </p>
           </div>
         </div>
@@ -102,7 +99,7 @@ export function LevenshteinSandbox() {
         <div className="lg:col-span-2 space-y-4">
           <div className="space-y-2">
             <label className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider">
-              Telemetry String A (Previous Ingest Baseline)
+              Log Message A (Previous Log)
             </label>
             <textarea
               value={str1}
@@ -114,7 +111,7 @@ export function LevenshteinSandbox() {
 
           <div className="space-y-2">
             <label className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider">
-              Telemetry String B (New Incoming Log)
+              Log Message B (New Log)
             </label>
             <textarea
               value={str2}
@@ -127,7 +124,7 @@ export function LevenshteinSandbox() {
           {/* Threshold Slider */}
           <div className="p-4 rounded-xl bg-[#171717] border border-[#232324] space-y-3">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-zinc-300 font-bold uppercase">Attenuation Threshold:</span>
+              <span className="text-zinc-300 font-bold uppercase">Difference Limit (Max Edits):</span>
               <span className="text-zinc-100 font-bold text-sm">{threshold} edits max</span>
             </div>
             <input
@@ -140,7 +137,7 @@ export function LevenshteinSandbox() {
             />
             <div className="flex items-center justify-between text-[10px] text-zinc-500 font-mono">
               <span>Strict (1 edit)</span>
-              <span>Fuzzy (25 edits)</span>
+              <span>Medium (25 edits)</span>
               <span>Relaxed (50 edits)</span>
             </div>
           </div>
@@ -151,7 +148,7 @@ export function LevenshteinSandbox() {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 uppercase tracking-wider mb-4">
               <SparkleIcon size={16} weight="bold" className="text-amber-500" />
-              <span>Levenshtein Calculation Result</span>
+              <span>Comparison Result</span>
             </div>
 
             {/* Edit Distance Number */}
@@ -160,8 +157,8 @@ export function LevenshteinSandbox() {
                 {distance}
               </div>
               <div className="text-[11px] text-zinc-500 font-mono flex items-center justify-center gap-1.5">
-                Edit Distance Operations
-                <InfoIconTooltip label="The minimum number of single-character edits (insert, delete, substitute) needed to turn String A into String B. Lower = more similar." />
+                Character Differences (Edits)
+                <InfoIconTooltip label="Number of character changes (add, remove, change) to make Log A look like Log B. Smaller number means more similar." />
               </div>
             </div>
 
@@ -171,8 +168,8 @@ export function LevenshteinSandbox() {
                 {similarity.toFixed(1)}%
               </div>
               <div className="text-[11px] text-zinc-500 font-mono flex items-center justify-center gap-1.5">
-                String Similarity Index
-                <InfoIconTooltip label="Percentage of characters that are the same between both strings. 100% = identical; 0% = completely different." />
+                Text Match Score
+                <InfoIconTooltip label="Percentage of characters that match between both logs. 100% means exactly identical." />
               </div>
             </div>
           </div>
@@ -193,12 +190,12 @@ export function LevenshteinSandbox() {
 
             <div>
               <div className="text-xs font-bold tracking-tight">
-                {isMatch ? 'ATTENUATED (MUTED)' : 'DISPATCHED (NO MATCH)'}
+                {isMatch ? 'MUTED (DUPLICATE LOG)' : 'ALERT SENT (NEW LOG)'}
               </div>
               <p className="text-[11px] opacity-80 mt-0.5">
                 {isMatch
-                  ? `Edit distance ${distance} <= threshold ${threshold}. Duplicate alert muted.`
-                  : `Edit distance ${distance} > threshold ${threshold}. Alert escalated.`}
+                  ? `Difference count is ${distance} (within limit of ${threshold}). Muted to prevent spam.`
+                  : `Difference count is ${distance} (above limit of ${threshold}). Alert sent to team.`}
               </p>
             </div>
           </div>

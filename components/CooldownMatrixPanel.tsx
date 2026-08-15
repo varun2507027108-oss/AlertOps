@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import {
@@ -207,7 +207,7 @@ export function CooldownMatrixPanel({
                       ERR_{latestAlert.errorCode} Spike Thread
                     </span>
                     <span className="px-2 py-0.5 rounded bg-amber-900/60 text-amber-200 text-[10px] font-bold tabular-nums">
-                      Ã—{thread?.totalMuted ?? 0} Muted
+                      ×{thread?.totalMuted ?? 0} Muted
                     </span>
                   </div>
 
@@ -304,7 +304,7 @@ export function CooldownMatrixPanel({
 
                     <div className="flex items-center gap-3 text-xs shrink-0 font-sans">
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-950 border border-emerald-800 text-emerald-400 font-mono">
-                        {thread.totalMuted + thread.alerts.length} Logs âž” 1 Dispatched Thread
+                        {thread.totalMuted + thread.alerts.length} Logs → 1 Dispatched Thread
                       </span>
 
                       <button
@@ -360,7 +360,7 @@ export function CooldownMatrixPanel({
 
                             <div className="flex items-center gap-3 shrink-0 text-[10px]">
                               <span className="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-400 font-mono">
-                                Ã—{altAlert.duplicateCount + 1} Duplicates Muted
+                                ×{altAlert.duplicateCount + 1} Duplicates Muted
                               </span>
                             </div>
                           </div>

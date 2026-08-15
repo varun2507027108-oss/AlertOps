@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import {
@@ -136,7 +136,7 @@ export function Header({
                 }`}>
                   {connected ? 'Socket Connected' : 'Disconnected'}
                 </span>
-                <span className="text-slate-600">â€¢</span>
+                <span className="text-slate-600">•</span>
                 <span className="text-slate-400 font-mono text-[10px]">{config.generatorIntervalMs}ms Ingest Window</span>
               </div>
             </div>
@@ -174,7 +174,7 @@ export function Header({
               <span className="text-[10px] text-slate-400 block uppercase font-medium">Ingest</span>
               <span className="font-bold text-slate-200 tabular-nums">{rawLogsRate.toLocaleString()}<span className="text-[10px] text-slate-400 font-normal">/m</span></span>
             </div>
-            <span className="text-slate-500 font-semibold text-xs">â†’</span>
+              <span className="text-slate-500 font-semibold text-xs">→</span>
             <div>
               <span className="text-[10px] text-slate-400 block uppercase font-medium">Dispatched</span>
               <span className="font-bold text-amber-400 tabular-nums">{alertRate.toLocaleString()}<span className="text-[10px] text-slate-400 font-normal">/m</span></span>

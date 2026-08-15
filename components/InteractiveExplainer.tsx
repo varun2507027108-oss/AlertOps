@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import {
@@ -95,7 +95,7 @@ export function InteractiveExplainer({
           <div>
             <h2 className="text-sm font-bold tracking-tight flex items-center flex-wrap gap-2">
               <span className="text-amber-400 uppercase font-mono text-xs">Filter Engine &amp; Distance Evaluator</span>
-              <span className="text-slate-400 font-normal text-xs">â€¢ Real-time Noise Deduplication</span>
+              <span className="text-slate-400 font-normal text-xs">• Real-time Noise Deduplication</span>
             </h2>
             <p className="text-xs text-slate-400 mt-0.5 font-sans leading-relaxed">
               Levenshtein edit distance matching and adaptive cooldown windowing prevent alert fatigue across microservices.
@@ -200,7 +200,7 @@ export function InteractiveExplainer({
                   <div className="p-2.5 rounded-lg bg-amber-950/40 border border-amber-800 text-[11px] font-mono text-amber-300 flex items-center justify-between">
                     <span>Forwarded to Webhook</span>
                     <span className="font-semibold px-2 py-0.5 rounded bg-amber-950 text-amber-200 text-[10px]">
-                      Ã—49 Muted
+                      ×49 Muted
                     </span>
                   </div>
                 </div>
@@ -348,7 +348,7 @@ export function InteractiveExplainer({
                   <p className="text-xs text-slate-300 leading-normal">
                     {isSuppressed
                       ? `Edit distance (${distance} chars) is below threshold (< ${levenshteinThreshold} chars). Muted automatically.`
-                      : `Edit distance (${distance} chars) exceeds threshold (â‰¥ ${levenshteinThreshold} chars). Recognized as a new distinct fault.`}
+                      : `Edit distance (${distance} chars) exceeds threshold (≥ ${levenshteinThreshold} chars). Recognized as a new distinct fault.`}
                   </p>
                 </div>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SidebarNavigation, NavTab } from '@/components/SidebarNavigation';
 import { HeaderHUD } from '@/components/HeaderHUD';
 import { GlobalTelemetryNetwork } from '@/components/GlobalTelemetryNetwork';
@@ -17,7 +17,7 @@ import { IncidentInspectorSheet } from '@/components/IncidentInspectorSheet';
 import { ConfigModal } from '@/components/ConfigModal';
 import { LogInjectorModal } from '@/components/LogInjectorModal';
 import { useAlertStream } from '@/hooks/useAlertStream';
-import { RawLog, CriticalAlert, ChartPoint } from '@/lib/types';
+import { RawLog, CriticalAlert } from '@/lib/types';
 import { cyberAudio } from '@/lib/audio';
 
 export default function Home() {
@@ -27,18 +27,21 @@ export default function Home() {
   const [selectedInspectItem, setSelectedInspectItem] = useState<RawLog | CriticalAlert | null>(null);
   const [isConfigOpen, setIsConfigOpen] = useState(false);
   const [isInjectModalOpen, setIsInjectModalOpen] = useState(false);
-  const [chartDataHistory, setChartDataHistory] = useState<ChartPoint[]>([]);
 
   const {
     logs,
     recentAlerts,
     stats,
+    chartData,
+    serviceBreakdown,
     isConnected,
     isPaused,
     config,
     clearLogs,
     resetStats,
     injectOutageBurst,
+    injectCustomLog,
+    injectDuplicate,
     togglePause,
     updateSuppressionWindowMs,
   } = useAlertStream();
@@ -46,36 +49,6 @@ export default function Home() {
   useEffect(() => {
     cyberAudio.setMuted(muted);
   }, [muted]);
-
-  const statsRef = useRef(stats);
-  useEffect(() => {
-    statsRef.current = stats;
-  }, [stats]);
-
-  // Maintain live chart data points with 1s interval (no dependency reset loop)
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const timeStr = new Date().toLocaleTimeString('en-US', {
-        hour12: false,
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-      });
-
-      const currentStats = statsRef.current;
-      const newPoint: ChartPoint = {
-        time: timeStr,
-        timestamp: Date.now(),
-        rawLogs: currentStats.currentLogRate,
-        forwardedAlerts: currentStats.currentAlertRate,
-        suppressedLogs: Math.max(0, currentStats.currentLogRate - currentStats.currentAlertRate),
-      };
-
-      setChartDataHistory((prev) => [...prev.slice(-24), newPoint]);
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
 
   const suppressionRate = stats.totalLogsReceived > 0
     ? (stats.totalAlertsSuppressed / stats.totalLogsReceived) * 100
@@ -151,10 +124,10 @@ export default function Home() {
 
               <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-6">
                 <div>
-                  <LiveChart data={chartDataHistory} />
+                  <LiveChart data={chartData} />
                 </div>
                 <div>
-                  <ServiceBreakdownTable services={[]} />
+                  <ServiceBreakdownTable services={serviceBreakdown} />
                 </div>
               </div>
 
@@ -174,14 +147,7 @@ export default function Home() {
               <AlertFeed 
                 alerts={recentAlerts} 
                 onInjectDuplicate={(alert) => {
-                  const newLog: RawLog = {
-                    id: `dup-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-                    timestamp: Date.now(),
-                    serviceName: alert.serviceName,
-                    errorCode: alert.errorCode,
-                    message: alert.message,
-                  };
-                  logs.push(newLog);
+                  injectDuplicate(alert);
                 }}
               />
             </div>
@@ -197,7 +163,9 @@ export default function Home() {
 
           {activeTab === 'sandbox' && <LevenshteinSandbox />}
 
-          {activeTab === 'analytics' && <AnalyticsPanel stats={stats} />}
+          {activeTab === 'analytics' && (
+            <AnalyticsPanel stats={stats} serviceBreakdown={serviceBreakdown} />
+          )}
 
           {/* Footer Bar */}
           <footer className="mt-8 pt-4 border-t border-white/10 text-[11px] font-mono text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-2">
@@ -230,16 +198,10 @@ export default function Home() {
         isOpen={isInjectModalOpen}
         onClose={() => setIsInjectModalOpen(false)}
         onInject={(logData) => {
-          const newLog: RawLog = {
-            id: `manual-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-            timestamp: Date.now(),
-            serviceName: logData.serviceName,
-            errorCode: logData.errorCode,
-            message: logData.message,
-          };
-          logs.push(newLog);
+          injectCustomLog(logData);
         }}
       />
     </div>
   );
 }
+

@@ -104,7 +104,16 @@ export function IncidentInspectorSheet({ item, onClose }: IncidentInspectorSheet
                   Levenshtein Similarity:
                   <InfoIconTooltip label="Similarity to the previously seen sibling incident, measured by Levenshtein edit distance. Higher = more likely a duplicate." />
                 </span>
-                <span className="text-zinc-100 font-bold">{(item.similarityScore * 100).toFixed(0)}%</span>
+                <span className="text-zinc-100 font-bold">
+                  {(() => {
+                    const score = item.similarityScore;
+                    const msgLen = Math.max(1, item.message.length);
+                    const matchPct = score <= 1.0
+                      ? score * 100
+                      : Math.max(0, Math.min(100, (1 - score / msgLen) * 100));
+                    return `${matchPct.toFixed(1)}% match (dist: ${score})`;
+                  })()}
+                </span>
               </div>
             </div>
           )}

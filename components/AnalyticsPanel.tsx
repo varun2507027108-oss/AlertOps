@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { FilterStats } from '@/lib/types';
+import { FilterStats, ServiceStat } from '@/lib/types';
 import {
   ChartBarIcon,
   LightningIcon,
@@ -13,20 +13,30 @@ import {
 
 interface AnalyticsPanelProps {
   stats: FilterStats;
+  serviceBreakdown?: ServiceStat[];
 }
 
-export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
+export function AnalyticsPanel({ stats, serviceBreakdown = [] }: AnalyticsPanelProps) {
   const suppressionRate = stats.totalLogsReceived > 0
     ? (stats.totalAlertsSuppressed / stats.totalLogsReceived) * 100
     : 0;
 
-  const mockServiceMetrics = [
+  const defaultMockMetrics = [
     { name: 'payment-api', total: 420, muted: 380, rate: '90.4%' },
     { name: 'auth-service', total: 310, muted: 245, rate: '79.0%' },
     { name: 'order-processor', total: 580, muted: 490, rate: '84.4%' },
     { name: 'db-cluster-primary', total: 290, muted: 210, rate: '72.4%' },
     { name: 'notification-svc', total: 150, muted: 135, rate: '90.0%' },
   ];
+
+  const displayMetrics = serviceBreakdown.length > 0
+    ? serviceBreakdown.map((s) => ({
+        name: s.serviceName,
+        total: s.totalLogs,
+        muted: s.suppressed,
+        rate: `${s.reductionPercentage.toFixed(1)}%`,
+      }))
+    : defaultMockMetrics;
 
   return (
     <div className="h-full flex flex-col glass-panel rounded-2xl p-6 overflow-y-auto border border-[#232324] shadow-sm relative space-y-6">
@@ -36,9 +46,9 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
           <ChartBarIcon size={16} weight="bold" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-zinc-100 tracking-tight">Fatigue Reduction Metrics &amp; Analytics</h2>
+          <h2 className="text-base font-bold text-zinc-100 tracking-tight">Alert Reduction &amp; Statistics</h2>
           <p className="text-xs text-zinc-500 mt-0.5">
-            Real-time noise attenuation performance &amp; dispatch efficiency statistics
+            Real-time summary of blocked noise vs. real alerts sent to your team
           </p>
         </div>
       </div>
@@ -50,7 +60,7 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
           <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
             <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
               <LightningIcon size={16} weight="bold" className="text-amber-400" />
-              Noise Reduction Efficiency
+              Noise Blocked Rate
             </span>
             <TrendDownIcon size={16} weight="bold" className="text-amber-400" />
           </div>
@@ -58,7 +68,7 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
             {suppressionRate.toFixed(1)}%
           </div>
           <p className="text-[11px] text-zinc-500">
-            Percentage of redundant microservice error storms muted automatically
+            Percentage of repeated error logs automatically hidden to prevent alert spam
           </p>
         </div>
 
@@ -67,7 +77,7 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
           <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
             <span className="flex items-center gap-1.5 text-zinc-200 font-semibold">
               <CpuIcon size={16} weight="bold" className="text-zinc-400" />
-              Total Telemetry Ingest
+              Total Logs Received
             </span>
             <ArrowUpRightIcon size={16} weight="bold" className="text-zinc-400" />
           </div>
@@ -75,7 +85,7 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
             {stats.totalLogsReceived}
           </div>
           <p className="text-[11px] text-zinc-500">
-            Raw incoming error logs ingested into sliding window
+            Total number of incoming error messages checked so far
           </p>
         </div>
 
@@ -84,17 +94,17 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
           <div className="flex items-center justify-between text-xs font-mono text-zinc-300">
             <span className="flex items-center gap-1.5 text-[#84CC16] font-semibold">
               <ShieldCheckIcon size={16} weight="bold" className="text-[#84CC16]" />
-              Escalated Incident Alerts
+              Real Alerts Sent
             </span>
             <span className="text-[10px] px-2 py-0.5 rounded bg-[#84CC16]/20 text-[#84CC16] border border-[#84CC16]/40 font-mono font-bold">
-              DISPATCHED
+              SENT
             </span>
           </div>
           <div className="text-3xl font-extrabold font-mono text-zinc-100 tabular-nums">
             {stats.totalAlertsForwarded}
           </div>
           <p className="text-[11px] text-zinc-400">
-            Unique incident signatures forwarded to on-call engineer webhooks
+            Important new alerts sent to your team's notification channels
           </p>
         </div>
       </div>
@@ -102,18 +112,18 @@ export function AnalyticsPanel({ stats }: AnalyticsPanelProps) {
       {/* Service Efficiency Table */}
       <div className="space-y-3">
         <h3 className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider">
-          Microservice Telemetry Attenuation Breakdown
+          Breakdown by Microservice
         </h3>
 
         <div className="p-4 rounded-xl bg-[#121212] border border-[#232324] space-y-2 font-mono text-xs">
           <div className="grid grid-cols-4 p-2 text-zinc-500 font-semibold uppercase text-[10px] border-b border-[#232324]">
             <span>Service Name</span>
-            <span>Raw Ingest</span>
-            <span>Suppressed Count</span>
-            <span>Efficiency</span>
+            <span>Total Logs</span>
+            <span>Spam Muted</span>
+            <span>Mute Rate</span>
           </div>
 
-          {mockServiceMetrics.map((svc) => (
+          {displayMetrics.map((svc) => (
             <div
               key={svc.name}
               className="grid grid-cols-4 p-2.5 rounded-lg bg-black/30 border border-white/5 hover:bg-black/50 text-zinc-400 transition-colors items-center"
