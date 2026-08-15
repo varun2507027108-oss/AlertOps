@@ -43,7 +43,7 @@ export default function Home() {
     injectCustomLog,
     injectDuplicate,
     togglePause,
-    updateSuppressionWindowMs,
+    updateConfig,
   } = useAlertStream();
 
   useEffect(() => {
@@ -61,10 +61,6 @@ export default function Home() {
     sandbox: 'Similarity Evaluator',
     analytics: 'Metrics & Analytics',
     config: 'Engine Parameters',
-  };
-
-  const handleUpdateWindowMs = (ms: number) => {
-    updateSuppressionWindowMs(ms);
   };
 
   return (
@@ -189,8 +185,8 @@ export default function Home() {
       <ConfigModal
         isOpen={isConfigOpen}
         onClose={() => setIsConfigOpen(false)}
-        suppressionWindowMs={config.suppressionWindowMs}
-        onUpdateWindowMs={handleUpdateWindowMs}
+        config={config}
+        onUpdateConfig={updateConfig}
       />
 
       {/* Log Injector Modal */}

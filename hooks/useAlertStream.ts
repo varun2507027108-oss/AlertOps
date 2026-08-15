@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { RawLog, CriticalAlert, FilterStats, FilterConfig, ChartPoint, ServiceStat } from '@/lib/types';
 import { AlertFilterEngine } from '@/lib/filter-engine';
 import { MockLogGenerator } from '@/lib/log-generator';
+import { sendDiscordWebhook } from '@/lib/discord-webhook';
 
 export function useAlertStream() {
   const [logs, setLogs] = useState<RawLog[]>([]);
@@ -27,8 +28,10 @@ export function useAlertStream() {
     suppressionWindowMs: 60000,
     generatorIntervalMs: 1000, // Throttled to 1000ms for smooth UI rendering
     generatorActive: true,
-    discordWebhookUrl: '',
-    discordEnabled: false,
+    discordWebhookUrl:
+      process.env.NEXT_PUBLIC_DISCORD_WEBHOOK_URL ||
+      'https://discord.com/api/webhooks/1514503331597258815/yjXkjHKDtHMQ2YVPAZ1tHgIdxCIjrPD8ORL3y5ljEjfVlI1Qs8SZrOKylxySV710EfEr',
+    discordEnabled: process.env.NEXT_PUBLIC_DISCORD_ENABLED !== 'false',
   });
 
   const engineRef = useRef<AlertFilterEngine | null>(null);
@@ -55,6 +58,11 @@ export function useAlertStream() {
       lastSecondStatsRef.current.logsCount += 1;
       if (!result.isAlert) {
         lastSecondStatsRef.current.mutedCount += 1;
+      } else if (result.alert) {
+        const activeCfg = engine.getConfig();
+        if (activeCfg.discordEnabled && activeCfg.discordWebhookUrl) {
+          sendDiscordWebhook(activeCfg.discordWebhookUrl, result.alert).catch(() => {});
+        }
       }
     });
 

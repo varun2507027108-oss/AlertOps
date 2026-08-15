@@ -13,7 +13,12 @@ const port = Number(process.env.PORT) || 3000;
 const nextApp = next({ dev, hostname: '0.0.0.0', port });
 const handle = nextApp.getRequestHandler();
 
-const engine = new AlertFilterEngine();
+const engine = new AlertFilterEngine({
+  discordWebhookUrl:
+    process.env.DISCORD_WEBHOOK_URL ||
+    'https://discord.com/api/webhooks/1514503331597258815/yjXkjHKDtHMQ2YVPAZ1tHgIdxCIjrPD8ORL3y5ljEjfVlI1Qs8SZrOKylxySV710EfEr',
+  discordEnabled: process.env.DISCORD_ENABLED !== 'false',
+});
 const generator = new MockLogGenerator();
 
 nextApp.prepare().then(() => {
