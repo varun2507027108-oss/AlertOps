@@ -104,7 +104,7 @@ export function AnalyticsPanel({ stats, serviceBreakdown = [] }: AnalyticsPanelP
             {stats.totalAlertsForwarded}
           </div>
           <p className="text-[11px] text-zinc-400">
-            Important new alerts sent to your team's notification channels
+            Important new alerts sent to your team&apos;s notification channels
           </p>
         </div>
       </div>

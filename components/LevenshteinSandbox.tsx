@@ -8,7 +8,7 @@ import {
   XCircleIcon,
   FlaskIcon,
 } from '@phosphor-icons/react';
-import { calculateLevenshteinDistance, calculateSimilarityScore } from '@/lib/levenshtein';
+import { calculateLevenshteinDistance, calculateSimilarityScore } from '@/lib/leven';
 import { cyberAudio } from '@/lib/audio';
 import { InfoIconTooltip } from '@/components/InfoIconTooltip';
 

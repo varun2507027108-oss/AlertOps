@@ -9,9 +9,14 @@ export interface GroupState {
 }
 
 export class AlertFilterEngine {
+  // Bounds for in-memory maps to prevent unbounded growth on long-running servers
+  private static readonly MAX_TRACKED_GROUPS = 500;
+  private static readonly MAX_TRACKED_SERVICES = 200;
+
   private config: FilterConfig;
   private errorGroups: Map<string, GroupState> = new Map();
   private serviceStatsMap: Map<string, { total: number; suppressed: number; forwarded: number }> = new Map();
+  private rateTimerId: NodeJS.Timeout | null = null;
 
   private totalLogsReceived = 0;
   private totalAlertsForwarded = 0;
@@ -51,7 +56,37 @@ export class AlertFilterEngine {
     }
 
     // Tick every second to record rate and roll chart history
-    setInterval(() => this.tickRateAndChart(), 1000);
+    this.rateTimerId = setInterval(() => this.tickRateAndChart(), 1000);
+  }
+
+  /** Stop background timers (used by tests and graceful shutdown). */
+  public dispose() {
+    if (this.rateTimerId) {
+      clearInterval(this.rateTimerId);
+      this.rateTimerId = null;
+    }
+  }
+
+  private trackGroup(key: string, state: GroupState) {
+    this.errorGroups.set(key, state);
+    while (this.errorGroups.size > AlertFilterEngine.MAX_TRACKED_GROUPS) {
+      const oldest = this.errorGroups.keys().next().value;
+      if (oldest === undefined) break;
+      this.errorGroups.delete(oldest);
+    }
+  }
+
+  private trackService(serviceName: string) {
+    const existing = this.serviceStatsMap.get(serviceName);
+    if (existing) return existing;
+    const fresh = { total: 0, suppressed: 0, forwarded: 0 };
+    this.serviceStatsMap.set(serviceName, fresh);
+    while (this.serviceStatsMap.size > AlertFilterEngine.MAX_TRACKED_SERVICES) {
+      const oldest = this.serviceStatsMap.keys().next().value;
+      if (oldest === undefined) break;
+      this.serviceStatsMap.delete(oldest);
+    }
+    return fresh;
   }
 
   public getConfig(): FilterConfig {
@@ -71,9 +106,8 @@ export class AlertFilterEngine {
     this.logsInCurrentSecond++;
 
     // Update service stats
-    const svcStats = this.serviceStatsMap.get(log.serviceName) || { total: 0, suppressed: 0, forwarded: 0 };
+    const svcStats = this.trackService(log.serviceName);
     svcStats.total++;
-    this.serviceStatsMap.set(log.serviceName, svcStats);
 
     // Step 1: Grouping key (by errorCode & serviceName)
     const groupKey = `${log.serviceName}:${log.errorCode}`;
@@ -89,7 +123,7 @@ export class AlertFilterEngine {
         duplicateCountSinceForward: 0,
         totalGroupLogs: 1,
       };
-      this.errorGroups.set(groupKey, newGroup);
+      this.trackGroup(groupKey, newGroup);
 
       const alert = this.createAlert(log, 0, 0, log.message, 'Initial error occurrence for group');
       this.recordForwardedAlert(alert, log.serviceName);

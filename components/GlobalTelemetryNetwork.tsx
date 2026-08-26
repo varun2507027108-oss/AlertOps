@@ -86,12 +86,22 @@ export function GlobalTelemetryNetwork({
 
   // Initialize base dark texture & fetch GeoJSON country boundaries
   useEffect(() => {
-    setDarkTextureUrl(createDarkGlobeTexture());
+    let cancelled = false;
+    // Texture creation touches the DOM; defer so state updates happen in a callback
+    Promise.resolve()
+      .then(() => createDarkGlobeTexture())
+      .then((url) => {
+        if (!cancelled) setDarkTextureUrl(url);
+      });
 
     fetch('/globe/countries.geojson')
       .then((res) => res.json())
       .then((data) => setCountriesData(data))
       .catch((err) => console.error('Failed to load countries GeoJSON:', err));
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Responsive sizing for Left Globe column (approx 320-340px square)

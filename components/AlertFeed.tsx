@@ -94,6 +94,13 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
     URL.revokeObjectURL(url);
   };
 
+  // Neutralize CSV formula injection (=, +, -, @ prefixes) and escape quotes
+  const csvSafe = (value: string | number | undefined): string => {
+    const raw = String(value ?? '');
+    const guarded = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return guarded.replace(/"/g, '""');
+  };
+
   const handleDownloadCSV = () => {
     const dataToExport = filteredAlerts.length > 0 ? filteredAlerts : alerts;
     const headers = [
@@ -109,16 +116,16 @@ export function AlertFeed({ alerts, theme = 'dark', onInjectDuplicate }: AlertFe
       'Discord_Status',
     ];
     const rows = dataToExport.map((a) => [
-      a.id,
+      csvSafe(a.id),
       a.timestamp,
       `"${new Date(a.timestamp).toISOString()}"`,
-      `"${a.serviceName.replace(/"/g, '""')}"`,
+      `"${csvSafe(a.serviceName)}"`,
       a.errorCode,
-      `"${a.message.replace(/"/g, '""')}"`,
+      `"${csvSafe(a.message)}"`,
       a.duplicateCount + 1,
       a.similarityScore,
-      `"${a.reason.replace(/"/g, '""')}"`,
-      `"${a.discordStatus}"`,
+      `"${csvSafe(a.reason)}"`,
+      `"${csvSafe(a.discordStatus)}"`,
     ]);
 
     const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');

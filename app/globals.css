@@ -2,8 +2,8 @@
 
 @layer base {
   :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
-    --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", monospace;
+    --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+    --font-mono: var(--font-jetbrains-mono), "SF Mono", "Fira Code", monospace;
   }
 
   html, body {
@@ -13,7 +13,7 @@
     background: linear-gradient(180deg, #060807 0%, #152A1C 50%, #050706 100%) !important;
     background-attachment: fixed !important;
     color: #F3F4F6;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-sans);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

@@ -28,9 +28,8 @@ export function useAlertStream() {
     suppressionWindowMs: 60000,
     generatorIntervalMs: 1000, // Throttled to 1000ms for smooth UI rendering
     generatorActive: true,
-    discordWebhookUrl:
-      process.env.NEXT_PUBLIC_DISCORD_WEBHOOK_URL ||
-      'https://discord.com/api/webhooks/1514503331597258815/yjXkjHKDtHMQ2YVPAZ1tHgIdxCIjrPD8ORL3y5ljEjfVlI1Qs8SZrOKylxySV710EfEr',
+    // Env-injected only — never hardcode a real webhook URL here.
+    discordWebhookUrl: process.env.NEXT_PUBLIC_DISCORD_WEBHOOK_URL || '',
     discordEnabled: process.env.NEXT_PUBLIC_DISCORD_ENABLED !== 'false',
   });
 
@@ -38,17 +37,24 @@ export function useAlertStream() {
   const generatorRef = useRef<MockLogGenerator | null>(null);
   const pendingLogsRef = useRef<RawLog[]>([]);
   const lastSecondStatsRef = useRef({ logsCount: 0, mutedCount: 0 });
-
-  if (!engineRef.current) {
-    engineRef.current = new AlertFilterEngine(config);
-  }
+  const pausedRef = useRef(false);
+  const initialConfigRef = useRef(config);
 
   useEffect(() => {
+    pausedRef.current = isPaused;
+  }, [isPaused]);
+
+  useEffect(() => {
+    // Initialize the engine outside of render
+    if (!engineRef.current) {
+      engineRef.current = new AlertFilterEngine(initialConfigRef.current);
+    }
+
     const generator = new MockLogGenerator();
     generatorRef.current = generator;
 
     generator.setOnLogCallback((log) => {
-      if (isPaused) return;
+      if (pausedRef.current) return;
 
       const engine = engineRef.current;
       if (!engine) return;
@@ -66,7 +72,7 @@ export function useAlertStream() {
       }
     });
 
-    generator.start(config.generatorIntervalMs);
+    generator.start(initialConfigRef.current.generatorIntervalMs);
 
     // Batch UI updates every 300ms to eliminate re-render lag
     const uiBatchInterval = setInterval(() => {
@@ -120,7 +126,7 @@ export function useAlertStream() {
       clearInterval(uiBatchInterval);
       clearInterval(chartInterval);
     };
-  }, [isPaused, config.generatorIntervalMs]);
+  }, []);
 
   const clearLogs = useCallback(() => {
     pendingLogsRef.current = [];

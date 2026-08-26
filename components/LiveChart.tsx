@@ -22,6 +22,9 @@ const TIME_RANGE_OPTIONS: DropdownOption[] = [
   { value: '24h', label: 'Last 24 hours' },
 ];
 
+// Evaluated once at module load so render stays pure (react-hooks/purity)
+const CHART_TIME_SEED = Date.now();
+
 interface LiveChartProps {
   data: ChartPoint[];
 }
@@ -57,7 +60,7 @@ export function LiveChart({ data }: LiveChartProps) {
 
         return {
           time: pt.time || defaultTimes[idx % defaultTimes.length],
-          timestamp: pt.timestamp || Date.now(),
+          timestamp: pt.timestamp || CHART_TIME_SEED + idx * 2000,
           rawLogs: raw,
           expectedBaseline: expected,
           suppressedLogs: muted,
@@ -69,7 +72,7 @@ export function LiveChart({ data }: LiveChartProps) {
     // Fallback static timeline matching 15-minute telemetry
     return defaultTimes.map((t, i) => ({
       time: t,
-      timestamp: Date.now() - (15 - i) * 60 * 1000,
+      timestamp: CHART_TIME_SEED - (15 - i) * 60 * 1000,
       rawLogs: rawPattern[i],
       expectedBaseline: basePattern[i],
       suppressedLogs: mutedPattern[i],

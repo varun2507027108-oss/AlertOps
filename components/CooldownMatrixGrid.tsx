@@ -27,7 +27,7 @@ export function CooldownMatrixGrid({
   suppressionWindowMs,
   onSelectAlert,
 }: CooldownMatrixGridProps) {
-  const [now, setNow] = useState<number>(Date.now());
+  const [now, setNow] = useState<number>(() => Date.now());
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('ALL');
   const [expandedAlertId, setExpandedAlertId] = useState<string | null>(null);
 

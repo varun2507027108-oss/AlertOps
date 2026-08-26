@@ -13,18 +13,25 @@ export async function sendDiscordWebhook(
   }
 
   try {
+    // Discord hard limits: title 256, description 4096, field values 1024
+    const truncated = (text: string, max: number) =>
+      text.length > max ? `${text.slice(0, max - 3)}...` : text;
+    const serviceName = truncated(alert.serviceName, 200);
+    const description = truncated(alert.message, 4000);
+    const reason = truncated(alert.reason || 'Deduplicated & Rate Limited', 1000);
+
     const payload = {
       username: 'AlertOps Middleware',
       avatar_url: 'https://cdn-icons-png.flaticon.com/512/1157/1157000.png',
       embeds: [
         {
-          title: `🚨 Critical Alert: ${alert.serviceName} (Code ${alert.errorCode})`,
-          description: `\`\`\`\n${alert.message}\n\`\`\``,
+          title: truncated(`🚨 Critical Alert: ${serviceName} (Code ${alert.errorCode})`, 256),
+          description: `\`\`\`\n${description}\n\`\`\``,
           color: 0xe74c3c, // Red
           fields: [
             {
               name: 'Service Name',
-              value: `\`${alert.serviceName}\``,
+              value: `\`${serviceName}\``,
               inline: true,
             },
             {
@@ -39,7 +46,7 @@ export async function sendDiscordWebhook(
             },
             {
               name: 'Pass Reason',
-              value: alert.reason || 'Deduplicated & Rate Limited',
+              value: reason,
               inline: false,
             },
           ],

@@ -32,14 +32,18 @@ export function TelemetryStreamPanel({
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<StreamFilter>('all');
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [displayedLogs, setDisplayedLogs] = useState<RawLog[]>([]);
+  const [frozenLogs, setFrozenLogs] = useState<RawLog[]>([]);
+  const [prevPaused, setPrevPaused] = useState(isPaused);
 
-  // Lock buffer when paused
-  useEffect(() => {
-    if (!isPaused) {
-      setDisplayedLogs(logs);
+  // Freeze the buffer at the moment the stream is paused (React docs "adjusting state on prop change" pattern)
+  if (isPaused !== prevPaused) {
+    setPrevPaused(isPaused);
+    if (isPaused) {
+      setFrozenLogs(logs);
     }
-  }, [logs, isPaused]);
+  }
+
+  const displayedLogs = isPaused ? frozenLogs : logs;
 
   // Auto-scroll on stream arrival
   useEffect(() => {

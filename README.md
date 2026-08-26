@@ -60,7 +60,9 @@ lev(\text{tail}(a), \text{tail}(b))
 \end{cases}
 \]
 
-If \( lev(\text{new\_log}, \text{recent\_alert}) \le \text{Threshold} \), the incoming log is classified as a duplicate variation and muted.
+If \( lev(\text{new\_log}, \text{recent\_alert}) \lt \text{Threshold} \), the incoming log is classified as a duplicate variation and muted.
+
+> **Demo mode:** by default the dashboard runs this filter engine **client-side** with simulated telemetry, so the site is fully explorable without any backend or infrastructure. The Express/Socket.IO server (`server.ts`) additionally exposes the REST API below for integration demos.
 
 ---
 
@@ -88,10 +90,11 @@ If \( lev(\text{new\_log}, \text{recent\_alert}) \le \text{Threshold} \), the in
    ```bash
    cp .env.example .env.local
    ```
-   *Required variables:*
-   - `DISCORD_WEBHOOK_URL`: Default hook for alert dispatches.
-   - `LEVENSHTEIN_THRESHOLD`: Default fuzzy matching sensitivity (integer).
-   - `SOCKET_PORT`: Port for the background telemetry engine.
+   *Available variables (all optional):*
+   - `DISCORD_WEBHOOK_URL`: Server-side hook for alert dispatches. Leave empty to disable.
+   - `DISCORD_ENABLED`: Set to `"false"` to disable server-side forwarding.
+   - `NEXT_PUBLIC_DISCORD_WEBHOOK_URL`: Browser-side dispatch used in demo mode. **Only set this if you accept the URL being visible in the public client bundle** — leave empty otherwise.
+   - `PORT`: HTTP port for the AlertOps server (default `3000`).
 
 4. **Run the Development Server**:
    ```bash
@@ -147,13 +150,15 @@ Returns current engine status, uptime, and noise attenuation stats.
 - `npm run build`: Compiles production build.
 - `npm run start`: Runs the production server.
 - `npm run lint`: Runs ESLint check.
+- `npm run test`: Runs the filter-engine unit tests.
 
 ---
 
 ## 🛡️ Security & Privacy
 
-- **No Hardcoded Secrets**: All environment variables are injected dynamically.
-- **Webhook Protection**: Discord Webhook URLs are stored transiently in local storage or configured via environment variables.
+- **No Hardcoded Secrets**: Discord webhook URLs are injected exclusively via environment variables (`DISCORD_WEBHOOK_URL` server-side, `NEXT_PUBLIC_DISCORD_WEBHOOK_URL` browser-side). There is no fallback URL in the source code.
+- **No Webhook Leakage over Sockets**: Socket.IO payloads (`initial_state`, `metrics_update`, `config_updated`) never include the webhook URL — only a boolean `discordConfigured` flag. Remote clients cannot set the webhook URL either.
+- **Synthetic Data**: All telemetry in demo mode is locally generated mock data; nothing about real infrastructure leaves your machine except optional Discord dispatches.
 
 ---
 
